@@ -1,0 +1,45 @@
+                        # Label Typography
+
+## Size
+
+[ xx-small ] [ x-small ] [ small ] [ medium ] [ large ] [ x-large ] [  xx-large  ] [     xxx-large     ]
+
+┌─Exact───────────────────────┐    ┌─Parent──────────────────────┐
+│                             │    │                             │
+│                             │    │  Smaller                    │
+│                             │    │                             │
+│                             │    │  Larger                     │
+│                             │    │                             │
+│                             │    │  125 percent                │
+└─────────────────────────────┘    └─────────────────────────────┘
+
+## Weight & Slant
+
+[ Dotted 300 ][ Dashed 400 ][ Single 500 ][ Bold 600 ][ Double 900 ]
+
+[ Italic ][ Oblique ][ Bold italic ][ Reset ]
+
+:legend
+[xx-small]: label=xx-small
+[x-small]: label=x-small
+[small]: label=small
+[medium]: label=medium
+[large]: label=large
+[x-large]: label=x-large
+[xx-large]: label=xx-large
+[xxx-large]: label=xxx-large
+[Exact]: "50 px" label=center,middle font-size=50
+[Parent]: "Parent · 20 px" font-size=20
+Smaller: label=smaller
+Larger: label=larger
+%125 percent%: "125% · 25 px" font-size=125%
+[Dotted 300]: label=dotted
+[Dashed 400]: label=dashed
+[Single 500]: label=single
+[Bold 600]: label=bold
+[Double 900]: label=double
+[Italic]: label=italic
+[Oblique]: label=oblique
+[Bold italic]: label=bold,italic
+[Reset]: label=large,bold,italic
+[Reset]: label=medium,single,no-slant

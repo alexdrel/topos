@@ -58,7 +58,7 @@ export function renderNode(node: Node, parentGroup: XmlEl, registry: Registry) {
 
   // 5. Edges
   for (const edge of node.edges) {
-    renderEdge(edge, nodeGroup, registry);
+    renderEdge(edge, nodeGroup, registry, node);
   }
 }
 

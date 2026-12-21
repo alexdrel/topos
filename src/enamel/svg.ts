@@ -66,11 +66,14 @@ const SKIP_CLASS_AXES: Partial<Record<EidosAxis, boolean /*skip only non-default
   textHorizontal: false,
   textVertical: false,
   textAlign: false,
+  textSize: false,
+  textStyle: false,
 } as const;
 
 export function addEidosClasses(classSet: Set<string>, eidos: EidosMap | undefined, registry: Registry): void {
   if (!eidos) return;
   for (const { axis, value, scope, isDefault } of activeEidosValues(eidos)) {
+    if (axis === "weight" && scope === "label") continue;
     if (axis === "color") registry.colors.add(value);
     const skip = SKIP_CLASS_AXES[axis];
     if (skip === false || skip === isDefault) continue;

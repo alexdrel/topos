@@ -76,6 +76,8 @@ First line ⏎ second line ¶ indented paragraph        const M = 5.972e24;
 Text mode keeps **formatting markers** literal.      const v = Math.sqrt((G * M) / r);
                                                      ```
 
+[ Small label ]  [ Large label ]  [ Bold label ]  [ Italic label ]  [ 28 px label ]
+
 ## Color & Fill
 
 [black] [gray] [ red ] [orange] [yellow] [green] [blue] [purple] [white]
@@ -171,6 +173,11 @@ hexagon: hexagon
 
 #docs: href="https://github.com/alexdrel/topos"
 %Text mode keeps%: text
+[Small label]: label=small
+[Large label]: label=large
+[Bold label]: label=bold
+[Italic label]: label=italic
+[28 px label]: font-size=28
 
 [ink]: ink
 [black]: black

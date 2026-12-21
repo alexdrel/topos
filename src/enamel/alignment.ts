@@ -1,4 +1,4 @@
-import { FormattedLine, Node } from "../topos.ts";
+import { Annotated, FormattedLine, Node } from "../topos.ts";
 import { EidosAxes, textEidosValue } from "../eidos.ts";
 import { parseUnitRatio } from "../legend/value.ts";
 import { Rect } from "../geo.ts";
@@ -10,11 +10,80 @@ import { EIDOS_PROPERTIES } from "../eidos.ts";
 const SNAP_EPSILON = 1.0;
 const SNAP_EPSILON_BOX_RATIO = 0.1;
 const V_SNAP_EPSILON = 0.75;
-export const INSET_PX = 10;
+export const INSET_PX = 12;
 
+const DEFAULT_FONT_SIZE = 14;
 const DEFAULT_LEADING_PX = 16.8;
-// Distance from the hanging baseline to the top of the first line of text.
-const FIRST_LINE_ASCENT = 14;
+type AbsoluteTextSize = Exclude<NonNullable<EidosAxes["textSize"]>, "smaller" | "larger">;
+const LABEL_SIZE_PERCENT: Record<AbsoluteTextSize, number> = {
+  "xx-small": 60,
+  "x-small": 75,
+  small: 800 / 9,
+  medium: 100,
+  large: 120,
+  "x-large": 150,
+  "xx-large": 200,
+  "xxx-large": 300,
+};
+const LABEL_SIZE_STEPS = Object.keys(LABEL_SIZE_PERCENT) as AbsoluteTextSize[];
+
+function nodeFontBase(node: Node): number {
+  return node.nodeType === "root" ? 20 : DEFAULT_FONT_SIZE;
+}
+
+function resolveLabelSize(entity: Annotated, base: number, parent?: Node): { px: number; keyword?: AbsoluteTextSize } {
+  const value = entity.properties?.["font-size"]?.trim();
+  const percentage = value?.endsWith("%");
+  const explicit = Number(percentage ? value?.slice(0, -1) : value);
+  const hasExplicit = Number.isFinite(explicit) && explicit > 0;
+  if (hasExplicit && !percentage) return { px: explicit };
+  const size = textEidosValue(entity, "Size");
+  if (hasExplicit || size === "smaller" || size === "larger") {
+    const reference = parent && (parent.nodeType !== "root" || parent.segmentedText?.length)
+      ? resolveLabelSize(parent, nodeFontBase(parent), parent.parent)
+      : { px: base, keyword: "medium" as const };
+    if (hasExplicit) return { px: reference.px * explicit / 100 };
+    const direction = size === "larger" ? 1 : -1;
+    if (reference.keyword) {
+      const step = LABEL_SIZE_STEPS.indexOf(reference.keyword) + direction;
+      const keyword = LABEL_SIZE_STEPS[step];
+      if (keyword) {
+        return { px: reference.px * LABEL_SIZE_PERCENT[keyword] / LABEL_SIZE_PERCENT[reference.keyword], keyword };
+      }
+    }
+    return { px: reference.px * (direction > 0 ? 1.2 : 1 / 1.2) };
+  }
+  const keyword = size ?? "medium";
+  return { px: base * LABEL_SIZE_PERCENT[keyword] / 100, keyword };
+}
+
+export function labelFontSize(entity: Annotated, base: number, parent?: Node): number | undefined {
+  const { px } = resolveLabelSize(entity, base, parent);
+  return px === base ? undefined : px;
+}
+
+export function labelFontStyle(entity: Annotated, size: number | undefined): string | undefined {
+  const style: string[] = [];
+  if (size !== undefined) style.push(`--tp-label-font-size: ${size}px`);
+  const slant = textEidosValue(entity, "Style");
+  if (slant && slant !== "no-slant") style.push(`--tp-label-font-style: ${slant}`);
+  const weight = labelFontWeight(entity);
+  if (weight !== undefined) style.push(`--tp-label-font-weight: ${weight}`);
+  const ligatures = entity.properties?.["font-variant-ligatures"];
+  if (ligatures) style.push(`--tp-label-font-variant-ligatures: ${ligatures}`);
+  return style.length ? style.join("; ") : undefined;
+}
+
+const LABEL_FONT_WEIGHTS = { dotted: 300, dashed: 400, bold: 600, double: 900 } as const;
+
+function labelFontWeight(entity: Annotated): number | undefined {
+  const weight = entity.eidos?.label?.weight;
+  if (weight && weight !== "single" && !entity.properties?.["font-weight"]) return LABEL_FONT_WEIGHTS[weight];
+}
+
+export function hasBoldLabel(entity: Annotated): boolean {
+  return (labelFontWeight(entity) ?? 0) >= 600;
+}
 
 type HAlign = "start" | "middle" | "end";
 type VAlign = "hanging" | "middle" | "text-after-edge";
@@ -107,10 +176,6 @@ function vAlignFactor(align: VAlign): number {
 }
 
 /** Pixel height of a multi-line text block. */
-function blockHeightPx(lineCount: number, leading: number): number {
-  return (lineCount - 1) * leading + FIRST_LINE_ASCENT;
-}
-
 /**
  * Clamp a resolved HSlot so the label block doesn't overflow the px content area.
  * Only applied when horizontal position was auto-detected (not explicitly set).
@@ -164,10 +229,13 @@ function borderedChildrenObstructAxis(node: Node, vertical: boolean): boolean {
 //          (for notes: the parent node; for stacked boxes: the face, not total bounds).
 export function calculateTextAlignment(node: Node, pxRect: Rect, mapRect: Rect): LabelAlignment {
   const container = (node.nodeType === "note") ? (node.parent ?? node) : node;
-  const { width: blockWidthChars, lineCount } = measureText(node.segmentedText!);
-  const horizontal = resolveHorizontal(node, container, mapRect, pxRect, blockWidthChars * CHAR_WIDTH);
-  const vertical = resolveVertical(node, container, mapRect, pxRect, lineCount);
-  return { text: { ...horizontal.text, ...vertical.text }, tspan: { ...horizontal.tspan, ...vertical.tspan } };
+  const { width: blockWidthChars, lineCount } = measureText(node.segmentedText!, hasBoldLabel(node));
+  const size = labelFontSize(node, nodeFontBase(node), node.parent);
+  const scale = (size ?? DEFAULT_FONT_SIZE) / DEFAULT_FONT_SIZE;
+  const horizontal = resolveHorizontal(node, container, mapRect, pxRect, blockWidthChars * CHAR_WIDTH * scale);
+  const vertical = resolveVertical(node, container, mapRect, pxRect, lineCount, scale);
+  const style = labelFontStyle(node, size);
+  return { text: { ...horizontal.text, ...vertical.text, ...(style ? { style } : {}) }, tspan: { ...horizontal.tspan, ...vertical.tspan } };
 }
 
 function resolveHorizontal(node: Node, container: Node, mapRect: Rect, pxRect: Rect, blockWidthPx: number): LabelAlignment {
@@ -214,7 +282,7 @@ function resolveHorizontal(node: Node, container: Node, mapRect: Rect, pxRect: R
   return { text: { x, "text-anchor": slot.align }, tspan };
 }
 
-function resolveVertical(node: Node, container: Node, mapRect: Rect, pxRect: Rect, lineCount: number): LabelAlignment {
+function resolveVertical(node: Node, container: Node, mapRect: Rect, pxRect: Rect, lineCount: number, scale: number): LabelAlignment {
   // 1. Explicit named slot (from eidos axis)
   const named = resolveExplicitNamed(textEidosValue(node, "Vertical"), V_SLOTS);
   // 2. Explicit coordinate offsets (middle or top)
@@ -226,9 +294,9 @@ function resolveVertical(node: Node, container: Node, mapRect: Rect, pxRect: Rec
   const middleValue = parseExplicitCoordinate(prop(node, "middle"), "middle", CHAR_HEIGHT);
   const leadingValue = prop(node, "leading");
   const preserved = preservesAuthoredPosition(node);
-  const leading = leadingValue ? Number(leadingValue) * CHAR_HEIGHT : preserved ? CHAR_HEIGHT : DEFAULT_LEADING_PX;
+  const leading = leadingValue ? Number(leadingValue) * CHAR_HEIGHT : preserved ? CHAR_HEIGHT : DEFAULT_LEADING_PX * scale;
   const tspan_dy = leadingValue || preserved ? `${leading}px` : "1.2em";
-  const blockHeight = blockHeightPx(lineCount, leading);
+  const blockHeight = (lineCount - 1) * leading + DEFAULT_FONT_SIZE * scale;
   const mapLine = rect ? rect.y - mapRect.y : 0;
   const candidate = named ?? topValue ?? middleValue;
   let slot = typeof candidate === "object" ? candidate as VSlot : undefined;
@@ -356,7 +424,7 @@ function labelCenterRatio(center: number, labelWidth: number, size: number): num
 }
 
 /** Measure the proportional character width and line count of a label string or formatted segments. */
-export function measureText(text: FormattedLine[] | string): { width: number; lineCount: number } {
+export function measureText(text: FormattedLine[] | string, bold = false): { width: number; lineCount: number } {
   if (typeof text === "string") {
     text = [[{ text }]];
   }
@@ -374,7 +442,7 @@ export function measureText(text: FormattedLine[] | string): { width: number; li
             charW = 0.347;
           }
         }
-        w += charW * (seg.bold ? 1.1 : 1);
+        w += charW * (bold || seg.bold ? 1.1 : 1);
       }
       w += seg.paragraph ? 1 : 0;
     }

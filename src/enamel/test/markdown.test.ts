@@ -282,6 +282,73 @@ A : font-weight=600
   assertStringIncludes(renderToSVG(parseTopos(input)), "font-weight: var(--tp-font-weight, var(--tp-diagram-font-weight, 500))");
 });
 
+test("svg: exact font size overrides relative size and applies only to the matched label", () => {
+  const input = `\
+┌───A────┐     ┌───┐
+│ Child  ├─go─▶│ B │
+└────────┘     └───┘
+
+:legend
+A: label=xxx-large font-size=50
+B: label=x-small font-size=125%
+[A] -> [B]: label=large
+`;
+  const svg = renderToSVG(parseTopos(input));
+  assertStringIncludes(svg, '--tp-label-font-size: 50px">A</text>');
+  assertStringIncludes(svg, '--tp-label-font-size: 17.5px">B</text>');
+  assertStringIncludes(svg, '--tp-label-font-size: 14.4px" text-anchor="middle">go</text>');
+  assertStringIncludes(svg, ">Child</text>");
+  assertEquals(svg.match(/--tp-label-font-size: 50px/g)?.length, 1);
+  assertStringIncludes(renderToSVG(parseTopos(input + "Child: font-size=125%\n")), '--tp-label-font-size: 62.5px">Child</text>');
+  assertStringIncludes(renderToSVG(parseTopos(input + "Child: label=larger\n")), '--tp-label-font-size: 60px">Child</text>');
+  const keywordParent = input.replace("label=xxx-large font-size=50", "label=large");
+  assertStringIncludes(renderToSVG(parseTopos(keywordParent + "Child: label=smaller\n")), '>Child</text>');
+});
+
+test("svg: whole-label emphasis composes independently of stroke weight", () => {
+  const input = `\
+┌───┐       ┌───┐
+│ A ├─call──▶ B │
+└───┘       └───┘
+
+:legend
+A: bold label=large,bold,italic
+B: label=bold,oblique font-weight=600
+[A] -> [B]: label=bold,italic
+`;
+  const ast = parseTopos(input);
+  const svgTree = buildSvgTree(ast);
+  const root = matchChildEl(svgTree, "g", { class: "tp-root" });
+  const a = matchChildEl(root, "g", { class: "tp-box tp-bold" });
+  const b = matchChildEl(root, "g", { class: "tp-box", style: "--tp-font-weight: 600" });
+  const edge = matchChildEl(root, "g", { class: "tp-edge" });
+  assertEquals(attrs(matchChildEl(a, "text", { class: "tpc-label" })).style,
+    "--tp-label-font-size: 16.8px; --tp-label-font-style: italic; --tp-label-font-weight: 600");
+  assertEquals(attrs(matchChildEl(b, "text", { class: "tpc-label" })).style, "--tp-label-font-style: oblique");
+  assertEquals(attrs(matchChildEl(edge, "text", { class: "tpc-label" })).style,
+    "--tp-label-font-style: italic; --tp-label-font-weight: 600");
+  const reset = buildSvgTree(parseTopos(input + "A: label=medium,no-slant,single\n"));
+  const resetRoot = matchChildEl(reset, "g", { class: "tp-root" });
+  const resetBox = matchChildEl(resetRoot, "g", { class: "tp-box tp-bold" });
+  assertEquals(attrs(matchChildEl(resetBox, "text", { class: "tpc-label" })).style, undefined);
+  for (const [keyword, weight] of [["dotted", 300], ["dashed", 400], ["double", 900]] as const) {
+    const svg = renderToSVG(parseTopos(input + `A: label=${keyword}\n`));
+    assertStringIncludes(svg, `--tp-label-font-weight: ${weight}">A</text>`);
+  }
+});
+
+test("svg: explicit ligature options apply to the matched label", () => {
+  const input = `\
+[ office ]  [ affine ]
+
+:legend
+[office]: font-variant-ligatures="no-common-ligatures discretionary-ligatures"
+`;
+  const svg = renderToSVG(parseTopos(input));
+  assertStringIncludes(svg, '--tp-label-font-variant-ligatures: no-common-ligatures discretionary-ligatures">office</text>');
+  assertEquals(svg.match(/--tp-label-font-variant-ligatures: /g)?.length, 1);
+});
+
 test("svg: code notes inherit the monospace Eidos class", () => {
   const input = `\
 | A  | B |

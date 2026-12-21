@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1315.2" height="3360" xmlns="http://www.w3.org/2000/svg" viewBox="-38.4 -24 1315.2 3360" style="--tp-paper: #cdff42; --tp-ink: #e6a83d; background: #25719a">
+<svg width="1315.2" height="3408" xmlns="http://www.w3.org/2000/svg" viewBox="-38.4 -24 1315.2 3408" style="--tp-paper: #cdff42; --tp-ink: #e6a83d; background: #25719a">
   <defs>
     <!--═══════════════════════════════════════════════════════════════
      compendium.svg  —  Topos / Enamel element library
@@ -106,8 +106,11 @@
   }
 
   .tpc-label {
+    font-size: var(--tp-label-font-size, 14px);
+    font-style: var(--tp-label-font-style, normal);
+    font-variant-ligatures: var(--tp-label-font-variant-ligatures, normal);
     font-family: var(--tp-font, var(--tp-diagram-font, ui-sans-serif)), ui-sans-serif, sans-serif;
-    font-weight: var(--tp-font-weight, var(--tp-diagram-font-weight, 500));
+    font-weight: var(--tp-label-font-weight, var(--tp-font-weight, var(--tp-diagram-font-weight, 500)));
     stroke: none;
     fill: var(--tp-entity-label, color-mix(in oklch, var(--tp-label, var(--tp-stroke, var(--tp-ink, currentcolor))) var(--tp-label-mix, 100%), var(--tp-paper, white)));
   }
@@ -172,7 +175,7 @@
   .tp-inline > .tpc-shape { stroke-width: 1.4; }
   <!-- .tp-note > .tpc-shape { stroke-dasharray: 1 4; stroke-width: 0.33; } -->
 
-  .tp-root > .tpc-label { font-size: 20px; }
+  .tp-root > .tpc-label { font-size: var(--tp-label-font-size, 20px); }
 
   .tp-node {
     &.tp-dashed > .tpc-shape { stroke-dasharray: 4 3; }
@@ -181,7 +184,7 @@
   }
 
   .tp.tp-edge {
-    .tpc-label { font-size: 12px; }
+    .tpc-label { font-size: var(--tp-label-font-size, 12px); }
 
     & > .tpc-shape {
       fill: none;
@@ -1079,7 +1082,7 @@
       </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="1584" width="1267.2" height="264"/>
+      <rect class="tp tpc-shape" x="-14.4" y="1584" width="1267.2" height="312"/>
       <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1593" dominant-baseline="hanging">Text, Code &amp; Links</text>
       <g class="tp tp-node tp-note">
         <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1637" dominant-baseline="hanging">Read <a href="https://github.com/alexdrel/topos" class="tpc-link">
@@ -1122,475 +1125,495 @@
       <g class="tp tp-node tp-note tp-text">
         <text class="tp tpc-label" x="0" text-anchor="start" y="1781" dominant-baseline="hanging">Text mode keeps **formatting markers** literal.</text>
       </g>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="0" y="1848" width="216" height="24"/>
+        <text class="tp tpc-label" x="108" text-anchor="middle" y="1853.7777777777778" dominant-baseline="hanging" style="--tp-label-font-size: 12.444444444444443px">Small label</text>
+      </g>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="244.8" y="1848" width="216" height="24"/>
+        <text class="tp tpc-label" x="352.8" text-anchor="middle" y="1851.6" dominant-baseline="hanging" style="--tp-label-font-size: 16.8px">Large label</text>
+      </g>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="489.6" y="1848" width="201.6" height="24"/>
+        <text class="tp tpc-label" x="590.4" text-anchor="middle" y="1853" dominant-baseline="hanging" style="--tp-label-font-weight: 600">Bold label</text>
+      </g>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="720" y="1848" width="230.4" height="24"/>
+        <text class="tp tpc-label" x="835.2" text-anchor="middle" y="1853" dominant-baseline="hanging" style="--tp-label-font-style: italic">Italic label</text>
+      </g>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="979.2" y="1848" width="216" height="24"/>
+        <text class="tp tpc-label" x="1087.2" text-anchor="middle" y="1846" dominant-baseline="hanging" style="--tp-label-font-size: 28px">28 px label</text>
+      </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="1848" width="1267.2" height="288"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1857" dominant-baseline="hanging">Color &amp; Fill</text>
+      <rect class="tp tpc-shape" x="-14.4" y="1896" width="1267.2" height="288"/>
+      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1905" dominant-baseline="hanging">Color &amp; Fill</text>
       <g class="tp tp-node tp-inline tp-color-black">
-        <rect class="tp tpc-shape" x="0" y="1896" width="100.8" height="24"/>
-        <text class="tp tpc-label" x="50.4" text-anchor="middle" y="1901" dominant-baseline="hanging">black</text>
+        <rect class="tp tpc-shape" x="0" y="1944" width="100.8" height="24"/>
+        <text class="tp tpc-label" x="50.4" text-anchor="middle" y="1949" dominant-baseline="hanging">black</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-gray">
-        <rect class="tp tpc-shape" x="115.2" y="1896" width="86.4" height="24"/>
-        <text class="tp tpc-label" x="158.4" text-anchor="middle" y="1901" dominant-baseline="hanging">gray</text>
+        <rect class="tp tpc-shape" x="115.2" y="1944" width="86.4" height="24"/>
+        <text class="tp tpc-label" x="158.4" text-anchor="middle" y="1949" dominant-baseline="hanging">gray</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red">
-        <rect class="tp tpc-shape" x="216" y="1896" width="100.8" height="24"/>
-        <text class="tp tpc-label" x="266.4" text-anchor="middle" y="1901" dominant-baseline="hanging">red</text>
+        <rect class="tp tpc-shape" x="216" y="1944" width="100.8" height="24"/>
+        <text class="tp tpc-label" x="266.4" text-anchor="middle" y="1949" dominant-baseline="hanging">red</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-orange">
-        <rect class="tp tpc-shape" x="331.2" y="1896" width="115.2" height="24"/>
-        <text class="tp tpc-label" x="388.8" text-anchor="middle" y="1901" dominant-baseline="hanging">orange</text>
+        <rect class="tp tpc-shape" x="331.2" y="1944" width="115.2" height="24"/>
+        <text class="tp tpc-label" x="388.8" text-anchor="middle" y="1949" dominant-baseline="hanging">orange</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-yellow">
-        <rect class="tp tpc-shape" x="460.8" y="1896" width="115.2" height="24"/>
-        <text class="tp tpc-label" x="518.4" text-anchor="middle" y="1901" dominant-baseline="hanging">yellow</text>
+        <rect class="tp tpc-shape" x="460.8" y="1944" width="115.2" height="24"/>
+        <text class="tp tpc-label" x="518.4" text-anchor="middle" y="1949" dominant-baseline="hanging">yellow</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-green">
-        <rect class="tp tpc-shape" x="590.4" y="1896" width="100.8" height="24"/>
-        <text class="tp tpc-label" x="640.8" text-anchor="middle" y="1901" dominant-baseline="hanging">green</text>
+        <rect class="tp tpc-shape" x="590.4" y="1944" width="100.8" height="24"/>
+        <text class="tp tpc-label" x="640.8" text-anchor="middle" y="1949" dominant-baseline="hanging">green</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-blue">
-        <rect class="tp tpc-shape" x="705.6" y="1896" width="86.4" height="24"/>
-        <text class="tp tpc-label" x="748.8000000000001" text-anchor="middle" y="1901" dominant-baseline="hanging">blue</text>
+        <rect class="tp tpc-shape" x="705.6" y="1944" width="86.4" height="24"/>
+        <text class="tp tpc-label" x="748.8000000000001" text-anchor="middle" y="1949" dominant-baseline="hanging">blue</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-purple">
-        <rect class="tp tpc-shape" x="806.4" y="1896" width="115.2" height="24"/>
-        <text class="tp tpc-label" x="864" text-anchor="middle" y="1901" dominant-baseline="hanging">purple</text>
+        <rect class="tp tpc-shape" x="806.4" y="1944" width="115.2" height="24"/>
+        <text class="tp tpc-label" x="864" text-anchor="middle" y="1949" dominant-baseline="hanging">purple</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-white">
-        <rect class="tp tpc-shape" x="936" y="1896" width="100.8" height="24"/>
-        <text class="tp tpc-label" x="986.4" text-anchor="middle" y="1901" dominant-baseline="hanging">white</text>
+        <rect class="tp tpc-shape" x="936" y="1944" width="100.8" height="24"/>
+        <text class="tp tpc-label" x="986.4" text-anchor="middle" y="1949" dominant-baseline="hanging">white</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-black">
-        <rect class="tp tpc-shape" x="0" y="1944" width="201.6" height="24"/>
-        <text class="tp tpc-label" x="100.8" text-anchor="middle" y="1949" dominant-baseline="hanging">fill black</text>
+        <rect class="tp tpc-shape" x="0" y="1992" width="201.6" height="24"/>
+        <text class="tp tpc-label" x="100.8" text-anchor="middle" y="1997" dominant-baseline="hanging">fill black</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-gray">
-        <rect class="tp tpc-shape" x="216" y="1944" width="187.20000000000002" height="24"/>
-        <text class="tp tpc-label" x="309.6" text-anchor="middle" y="1949" dominant-baseline="hanging">fill gray</text>
+        <rect class="tp tpc-shape" x="216" y="1992" width="187.20000000000002" height="24"/>
+        <text class="tp tpc-label" x="309.6" text-anchor="middle" y="1997" dominant-baseline="hanging">fill gray</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-red">
-        <rect class="tp tpc-shape" x="417.6" y="1944" width="172.8" height="24"/>
-        <text class="tp tpc-label" x="504" text-anchor="middle" y="1949" dominant-baseline="hanging">fill red</text>
+        <rect class="tp tpc-shape" x="417.6" y="1992" width="172.8" height="24"/>
+        <text class="tp tpc-label" x="504" text-anchor="middle" y="1997" dominant-baseline="hanging">fill red</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-orange">
-        <rect class="tp tpc-shape" x="604.8000000000001" y="1944" width="216" height="24"/>
-        <text class="tp tpc-label" x="712.8000000000001" text-anchor="middle" y="1949" dominant-baseline="hanging">fill orange</text>
+        <rect class="tp tpc-shape" x="604.8000000000001" y="1992" width="216" height="24"/>
+        <text class="tp tpc-label" x="712.8000000000001" text-anchor="middle" y="1997" dominant-baseline="hanging">fill orange</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-yellow">
-        <rect class="tp tpc-shape" x="835.2" y="1944" width="201.6" height="24"/>
-        <text class="tp tpc-label" x="936" text-anchor="middle" y="1949" dominant-baseline="hanging">fill yellow</text>
+        <rect class="tp tpc-shape" x="835.2" y="1992" width="201.6" height="24"/>
+        <text class="tp tpc-label" x="936" text-anchor="middle" y="1997" dominant-baseline="hanging">fill yellow</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-green">
-        <rect class="tp tpc-shape" x="0" y="1992" width="201.6" height="24"/>
-        <text class="tp tpc-label" x="100.8" text-anchor="middle" y="1997" dominant-baseline="hanging">fill green</text>
+        <rect class="tp tpc-shape" x="0" y="2040" width="201.6" height="24"/>
+        <text class="tp tpc-label" x="100.8" text-anchor="middle" y="2045" dominant-baseline="hanging">fill green</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue">
-        <rect class="tp tpc-shape" x="216" y="1992" width="187.20000000000002" height="24"/>
-        <text class="tp tpc-label" x="309.6" text-anchor="middle" y="1997" dominant-baseline="hanging">fill blue</text>
+        <rect class="tp tpc-shape" x="216" y="2040" width="187.20000000000002" height="24"/>
+        <text class="tp tpc-label" x="309.6" text-anchor="middle" y="2045" dominant-baseline="hanging">fill blue</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-purple">
-        <rect class="tp tpc-shape" x="417.6" y="1992" width="216" height="24"/>
-        <text class="tp tpc-label" x="525.6" text-anchor="middle" y="1997" dominant-baseline="hanging">fill purple</text>
+        <rect class="tp tpc-shape" x="417.6" y="2040" width="216" height="24"/>
+        <text class="tp tpc-label" x="525.6" text-anchor="middle" y="2045" dominant-baseline="hanging">fill purple</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-white">
-        <rect class="tp tpc-shape" x="648" y="1992" width="201.6" height="24"/>
-        <text class="tp tpc-label" x="748.8" text-anchor="middle" y="1997" dominant-baseline="hanging">fill white</text>
+        <rect class="tp tpc-shape" x="648" y="2040" width="201.6" height="24"/>
+        <text class="tp tpc-label" x="748.8" text-anchor="middle" y="2045" dominant-baseline="hanging">fill white</text>
       </g>
       <g class="tp tp-node tp-note">
-        <text class="tp tpc-label" x="0" text-anchor="start" y="2045" dominant-baseline="hanging">None</text>
+        <text class="tp tpc-label" x="0" text-anchor="start" y="2093" dominant-baseline="hanging">None</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red tp-none">
-        <rect class="tp tpc-shape" x="115.2" y="2040" width="115.2" height="24"/>
-        <text class="tp tpc-label" x="172.8" text-anchor="middle" y="2045" dominant-baseline="hanging">none</text>
+        <rect class="tp tpc-shape" x="115.2" y="2088" width="115.2" height="24"/>
+        <text class="tp tpc-label" x="172.8" text-anchor="middle" y="2093" dominant-baseline="hanging">none</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red tp-ghost">
-        <rect class="tp tpc-shape" x="244.8" y="2040" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="309.6" text-anchor="middle" y="2045" dominant-baseline="hanging">ghost</text>
+        <rect class="tp tpc-shape" x="244.8" y="2088" width="129.6" height="24"/>
+        <text class="tp tpc-label" x="309.6" text-anchor="middle" y="2093" dominant-baseline="hanging">ghost</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red tp-soft">
-        <rect class="tp tpc-shape" x="388.8" y="2040" width="115.2" height="24"/>
-        <text class="tp tpc-label" x="446.40000000000003" text-anchor="middle" y="2045" dominant-baseline="hanging">soft</text>
+        <rect class="tp tpc-shape" x="388.8" y="2088" width="115.2" height="24"/>
+        <text class="tp tpc-label" x="446.40000000000003" text-anchor="middle" y="2093" dominant-baseline="hanging">soft</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red tp-strong">
-        <rect class="tp tpc-shape" x="518.4" y="2040" width="144" height="24"/>
-        <text class="tp tpc-label" x="590.4" text-anchor="middle" y="2045" dominant-baseline="hanging">strong</text>
+        <rect class="tp tpc-shape" x="518.4" y="2088" width="144" height="24"/>
+        <text class="tp tpc-label" x="590.4" text-anchor="middle" y="2093" dominant-baseline="hanging">strong</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red tp-heavy">
-        <rect class="tp tpc-shape" x="676.8000000000001" y="2040" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="741.6" text-anchor="middle" y="2045" dominant-baseline="hanging">heavy</text>
+        <rect class="tp tpc-shape" x="676.8000000000001" y="2088" width="129.6" height="24"/>
+        <text class="tp tpc-label" x="741.6" text-anchor="middle" y="2093" dominant-baseline="hanging">heavy</text>
       </g>
       <g class="tp tp-node tp-inline tp-color-red tp-solid">
-        <rect class="tp tpc-shape" x="820.8000000000001" y="2040" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="885.6" text-anchor="middle" y="2045" dominant-baseline="hanging">solid</text>
+        <rect class="tp tpc-shape" x="820.8000000000001" y="2088" width="129.6" height="24"/>
+        <text class="tp tpc-label" x="885.6" text-anchor="middle" y="2093" dominant-baseline="hanging">solid</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue tp-fill-none">
-        <rect class="tp tpc-shape" x="0" y="2088" width="158.4" height="24"/>
-        <text class="tp tpc-label" x="79.2" text-anchor="middle" y="2093" dominant-baseline="hanging">fill none</text>
+        <rect class="tp tpc-shape" x="0" y="2136" width="158.4" height="24"/>
+        <text class="tp tpc-label" x="79.2" text-anchor="middle" y="2141" dominant-baseline="hanging">fill none</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue tp-fill-ghost">
-        <rect class="tp tpc-shape" x="172.8" y="2088" width="172.8" height="24"/>
-        <text class="tp tpc-label" x="259.20000000000005" text-anchor="middle" y="2093" dominant-baseline="hanging">fill ghost</text>
+        <rect class="tp tpc-shape" x="172.8" y="2136" width="172.8" height="24"/>
+        <text class="tp tpc-label" x="259.20000000000005" text-anchor="middle" y="2141" dominant-baseline="hanging">fill ghost</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue tp-fill-soft">
-        <rect class="tp tpc-shape" x="360" y="2088" width="158.4" height="24"/>
-        <text class="tp tpc-label" x="439.2" text-anchor="middle" y="2093" dominant-baseline="hanging">fill soft</text>
+        <rect class="tp tpc-shape" x="360" y="2136" width="158.4" height="24"/>
+        <text class="tp tpc-label" x="439.2" text-anchor="middle" y="2141" dominant-baseline="hanging">fill soft</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue tp-fill-strong">
-        <rect class="tp tpc-shape" x="532.8000000000001" y="2088" width="187.20000000000002" height="24"/>
-        <text class="tp tpc-label" x="626.4000000000001" text-anchor="middle" y="2093" dominant-baseline="hanging">fill strong</text>
+        <rect class="tp tpc-shape" x="532.8000000000001" y="2136" width="187.20000000000002" height="24"/>
+        <text class="tp tpc-label" x="626.4000000000001" text-anchor="middle" y="2141" dominant-baseline="hanging">fill strong</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue tp-fill-heavy">
-        <rect class="tp tpc-shape" x="734.4" y="2088" width="172.8" height="24"/>
-        <text class="tp tpc-label" x="820.8" text-anchor="middle" y="2093" dominant-baseline="hanging">fill heavy</text>
+        <rect class="tp tpc-shape" x="734.4" y="2136" width="172.8" height="24"/>
+        <text class="tp tpc-label" x="820.8" text-anchor="middle" y="2141" dominant-baseline="hanging">fill heavy</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-blue tp-fill-solid">
-        <rect class="tp tpc-shape" x="921.6" y="2088" width="172.8" height="24"/>
-        <text class="tp tpc-label" x="1008" text-anchor="middle" y="2093" dominant-baseline="hanging">fill solid</text>
+        <rect class="tp tpc-shape" x="921.6" y="2136" width="172.8" height="24"/>
+        <text class="tp tpc-label" x="1008" text-anchor="middle" y="2141" dominant-baseline="hanging">fill solid</text>
       </g>
       <g class="tp tp-edge">
-        <path d="M 72,2052 L 98.8,2052" class="tp tpc-shape" marker-end="url(#tpc-arr-arrow)"/>
+        <path d="M 72,2100 L 98.8,2100" class="tp tpc-shape" marker-end="url(#tpc-arr-arrow)"/>
       </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="2136" width="1267.2" height="264"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2145" dominant-baseline="hanging">Fill Patterns</text>
+      <rect class="tp tpc-shape" x="-14.4" y="2184" width="1267.2" height="264"/>
+      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2193" dominant-baseline="hanging">Fill Patterns</text>
       <g class="tp tp-node tp-inline tp-fill-hatch">
         <pattern id="tpc-pat-hatch-0" patternUnits="userSpaceOnUse" width="8" height="8">
           <path class="d-pattern-parts" stroke="currentColor" d="M -2,2 l 4,-4 M 0,8 l 8,-8 M 6,10 l 4,-4"/>
         </pattern>
-        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-hatch-0); --tp-local-fill: url(#tpc-pat-hatch-0);" x="0" y="2184" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2189" dominant-baseline="hanging">hatch</text>
+        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-hatch-0); --tp-local-fill: url(#tpc-pat-hatch-0);" x="0" y="2232" width="129.6" height="24"/>
+        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2237" dominant-baseline="hanging">hatch</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-backhatch">
         <pattern id="tpc-pat-backhatch-1" patternUnits="userSpaceOnUse" width="8" height="8">
           <path class="d-pattern-parts" stroke="currentColor" d="M 6,-2 l 4,4 M 0,0 l 8,8 M -2,6 l 4,4"/>
         </pattern>
-        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-backhatch-1); --tp-local-fill: url(#tpc-pat-backhatch-1);" x="144" y="2184" width="187.20000000000002" height="24"/>
-        <text class="tp tpc-label" x="237.60000000000002" text-anchor="middle" y="2189" dominant-baseline="hanging">backhatch</text>
+        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-backhatch-1); --tp-local-fill: url(#tpc-pat-backhatch-1);" x="144" y="2232" width="187.20000000000002" height="24"/>
+        <text class="tp tpc-label" x="237.60000000000002" text-anchor="middle" y="2237" dominant-baseline="hanging">backhatch</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-crosshatch">
         <pattern id="tpc-pat-crosshatch-2" patternUnits="userSpaceOnUse" width="8" height="8">
           <path class="d-pattern-parts" stroke="currentColor" d="M -2,2 l 4,-4 M 0,8 l 8,-8 M 6,10 l 4,-4 M 6,-2 l 4,4 M 0,0 l 8,8 M -2,6 l 4,4"/>
         </pattern>
-        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-crosshatch-2); --tp-local-fill: url(#tpc-pat-crosshatch-2);" x="360" y="2184" width="201.6" height="24"/>
-        <text class="tp tpc-label" x="460.8" text-anchor="middle" y="2189" dominant-baseline="hanging">crosshatch</text>
+        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-crosshatch-2); --tp-local-fill: url(#tpc-pat-crosshatch-2);" x="360" y="2232" width="201.6" height="24"/>
+        <text class="tp tpc-label" x="460.8" text-anchor="middle" y="2237" dominant-baseline="hanging">crosshatch</text>
       </g>
       <g class="tp tp-node tp-inline tp-fill-stripes">
         <pattern id="tpc-pat-stripes-3" patternUnits="userSpaceOnUse" width="8" height="4">
           <path class="d-pattern-parts" stroke="currentColor" d="M 0 2 l 8 0"/>
         </pattern>
-        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-stripes-3); --tp-local-fill: url(#tpc-pat-stripes-3);" x="590.4" y="2184" width="158.4" height="24"/>
-        <text class="tp tpc-label" x="669.6" text-anchor="middle" y="2189" dominant-baseline="hanging">stripes</text>
+        <rect class="tp tpc-shape" style="fill: url(#tpc-pat-stripes-3); --tp-local-fill: url(#tpc-pat-stripes-3);" x="590.4" y="2232" width="158.4" height="24"/>
+        <text class="tp tpc-label" x="669.6" text-anchor="middle" y="2237" dominant-baseline="hanging">stripes</text>
       </g>
       <g class="tp tp-node tp-inline tp-stroke-red tp-fill-blue tp-label-purple">
-        <rect class="tp tpc-shape" x="0" y="2232" width="1065.6000000000001" height="24"/>
-        <text class="tp tpc-label" x="532.8000000000001" text-anchor="middle" y="2237" dominant-baseline="hanging">stroke-red fill-blue label-purple</text>
+        <rect class="tp tpc-shape" x="0" y="2280" width="1065.6000000000001" height="24"/>
+        <text class="tp tpc-label" x="532.8000000000001" text-anchor="middle" y="2285" dominant-baseline="hanging">stroke-red fill-blue label-purple</text>
       </g>
       <g class="tp tp-node tp-inline tp-stroke-blue tp-fill-red tp-label-orange">
-        <rect class="tp tpc-shape" x="0" y="2280" width="1065.6000000000001" height="24"/>
-        <text class="tp tpc-label" x="532.8000000000001" text-anchor="middle" y="2285" dominant-baseline="hanging">stroke-blue fill-red label-orange</text>
+        <rect class="tp tpc-shape" x="0" y="2328" width="1065.6000000000001" height="24"/>
+        <text class="tp tpc-label" x="532.8000000000001" text-anchor="middle" y="2333" dominant-baseline="hanging">stroke-blue fill-red label-orange</text>
       </g>
       <g class="tp tp-node tp-inline tp-stroke-purple tp-fill-none tp-label-red">
-        <rect class="tp tpc-shape" x="0" y="2328" width="1065.6000000000001" height="24"/>
-        <text class="tp tpc-label" x="532.8000000000001" text-anchor="middle" y="2333" dominant-baseline="hanging">stroke-purple fill-none label-red</text>
+        <rect class="tp tpc-shape" x="0" y="2376" width="1065.6000000000001" height="24"/>
+        <text class="tp tpc-label" x="532.8000000000001" text-anchor="middle" y="2381" dominant-baseline="hanging">stroke-purple fill-none label-red</text>
       </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="2400" width="1267.2" height="168"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2409" dominant-baseline="hanging">Filters</text>
+      <rect class="tp tpc-shape" x="-14.4" y="2448" width="1267.2" height="168"/>
+      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2457" dominant-baseline="hanging">Filters</text>
       <g class="tp tp-node tp-box tp-sketch" filter="url(#tpc-flt-sketch)">
-        <use class="tp tpc-shape" x="0" y="2448" width="158.4" height="96" href="#tpc-sym-database"/>
-        <text class="tp tpc-label" x="79.2" text-anchor="middle" y="2489" dominant-baseline="hanging">sketch</text>
+        <use class="tp tpc-shape" x="0" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
+        <text class="tp tpc-label" x="79.2" text-anchor="middle" y="2537" dominant-baseline="hanging">sketch</text>
       </g>
       <g class="tp tp-node tp-box tp-xkcd" filter="url(#tpc-flt-xkcd)">
-        <use class="tp tpc-shape" x="172.8" y="2448" width="158.4" height="96" href="#tpc-sym-database"/>
-        <text class="tp tpc-label" x="252" text-anchor="middle" y="2489" dominant-baseline="hanging">xkcd</text>
+        <use class="tp tpc-shape" x="172.8" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
+        <text class="tp tpc-label" x="252" text-anchor="middle" y="2537" dominant-baseline="hanging">xkcd</text>
       </g>
       <g class="tp tp-node tp-box tp-chalk" filter="url(#tpc-flt-chalk)">
-        <use class="tp tpc-shape" x="360" y="2448" width="158.4" height="96" href="#tpc-sym-database"/>
-        <text class="tp tpc-label" x="439.2" text-anchor="middle" y="2489" dominant-baseline="hanging">chalk</text>
+        <use class="tp tpc-shape" x="360" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
+        <text class="tp tpc-label" x="439.2" text-anchor="middle" y="2537" dominant-baseline="hanging">chalk</text>
       </g>
       <g class="tp tp-node tp-box tp-shadow" filter="url(#tpc-flt-shadow)">
-        <use class="tp tpc-shape" x="547.2" y="2448" width="158.4" height="96" href="#tpc-sym-database"/>
-        <text class="tp tpc-label" x="626.4000000000001" text-anchor="middle" y="2489" dominant-baseline="hanging">shadow</text>
+        <use class="tp tpc-shape" x="547.2" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
+        <text class="tp tpc-label" x="626.4000000000001" text-anchor="middle" y="2537" dominant-baseline="hanging">shadow</text>
       </g>
       <g class="tp tp-node tp-box tp-neon" filter="url(#tpc-flt-neon)">
-        <use class="tp tpc-shape" x="734.4" y="2448" width="158.4" height="96" href="#tpc-sym-database"/>
-        <text class="tp tpc-label" x="813.6" text-anchor="middle" y="2489" dominant-baseline="hanging">neon</text>
+        <use class="tp tpc-shape" x="734.4" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
+        <text class="tp tpc-label" x="813.6" text-anchor="middle" y="2537" dominant-baseline="hanging">neon</text>
       </g>
       <g class="tp tp-node tp-box tp-glow" filter="url(#tpc-flt-glow)">
-        <use class="tp tpc-shape" x="921.6" y="2448" width="158.4" height="96" href="#tpc-sym-database"/>
-        <text class="tp tpc-label" x="1000.8000000000001" text-anchor="middle" y="2489" dominant-baseline="hanging">glow</text>
+        <use class="tp tpc-shape" x="921.6" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
+        <text class="tp tpc-label" x="1000.8000000000001" text-anchor="middle" y="2537" dominant-baseline="hanging">glow</text>
       </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="2568" width="1267.2" height="216"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2577" dominant-baseline="hanging">Stacked Boxes</text>
+      <rect class="tp tpc-shape" x="-14.4" y="2616" width="1267.2" height="216"/>
+      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2625" dominant-baseline="hanging">Stacked Boxes</text>
       <g class="tp tp-node tp-box">
-        <rect class="tp tpc-shape tp-hollow" x="8.8" y="2644" width="259.2" height="96"/>
-        <rect class="tp tpc-shape tp-hollow" x="18.8" y="2654" width="259.2" height="96"/>
-        <rect class="tp tpc-shape tp-opaque" x="28.8" y="2664" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-hollow" x="8.8" y="2692" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-hollow" x="18.8" y="2702" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-opaque" x="28.8" y="2712" width="259.2" height="96"/>
       </g>
       <g class="tp tp-node tp-box">
-        <rect class="tp tpc-shape tp-hollow" x="371.2" y="2644" width="259.2" height="96"/>
-        <rect class="tp tpc-shape tp-hollow" x="351.2" y="2654" width="259.2" height="96"/>
-        <rect class="tp tpc-shape tp-opaque" x="331.2" y="2664" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-hollow" x="371.2" y="2692" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-hollow" x="351.2" y="2702" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-opaque" x="331.2" y="2712" width="259.2" height="96"/>
       </g>
       <g class="tp tp-node tp-box">
-        <rect class="tp tpc-shape tp-hollow" x="745.6" y="2636" width="259.2" height="96"/>
-        <rect class="tp tpc-shape tp-hollow" x="725.6" y="2626" width="259.2" height="96"/>
-        <rect class="tp tpc-shape tp-opaque" x="705.6" y="2616" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-hollow" x="745.6" y="2684" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-hollow" x="725.6" y="2674" width="259.2" height="96"/>
+        <rect class="tp tpc-shape tp-opaque" x="705.6" y="2664" width="259.2" height="96"/>
       </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="2784" width="1267.2" height="336"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2793" dominant-baseline="hanging">Animation &amp; Particles</text>
-      <g class="tp tp-node tp-inline">
-        <rect class="tp tpc-shape" x="0" y="2832" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2837" dominant-baseline="hanging">Flow</text>
-      </g>
-      <g class="tp tp-node tp-inline">
-        <rect class="tp tpc-shape" x="460.8" y="2832" width="230.4" height="24"/>
-        <text class="tp tpc-label" x="576" text-anchor="middle" y="2837" dominant-baseline="hanging">Moving dashes</text>
-      </g>
-      <g class="tp tp-node tp-box tp-animate tp-spark" style="--tp-animation-delay: -0.13s; --tp-animation-duration: 5s">
-        <rect class="tp tpc-shape" x="720" y="2832" width="187.20000000000002" height="144"/>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-0.59s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-3.15s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-5.7s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-8.26s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-10.81s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-13.37s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-15.92s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-18.48s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 720,2832 H 907.2 V 2976 H 720 Z" dur="23.000000000000004s" begin="-21.03s" repeatCount="indefinite" rotate="auto"/>
-        </use>
-        <text class="tp tpc-label" x="813.6" text-anchor="middle" y="2897" dominant-baseline="hanging">Perimeter Sparks</text>
-      </g>
-      <g class="tp tp-node tp-box tp-dashed tp-animate" style="--tp-animation-delay: -0.19s; --tp-animation-duration: 5s">
-        <rect class="tp tpc-shape" x="936" y="2832" width="201.6" height="144"/>
-        <text class="tp tpc-label" x="1036.8" text-anchor="middle" y="2897" dominant-baseline="hanging">Marching Ants</text>
-      </g>
+      <rect class="tp tpc-shape" x="-14.4" y="2832" width="1267.2" height="336"/>
+      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2841" dominant-baseline="hanging">Animation &amp; Particles</text>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="2880" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2885" dominant-baseline="hanging">Spark</text>
+        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2885" dominant-baseline="hanging">Flow</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="460.8" y="2880" width="230.4" height="24"/>
-        <text class="tp tpc-label" x="576" text-anchor="middle" y="2885" dominant-baseline="hanging">Moving spark</text>
+        <text class="tp tpc-label" x="576" text-anchor="middle" y="2885" dominant-baseline="hanging">Moving dashes</text>
+      </g>
+      <g class="tp tp-node tp-box tp-animate tp-spark" style="--tp-animation-delay: -0.87s; --tp-animation-duration: 5s">
+        <rect class="tp tpc-shape" x="720" y="2880" width="187.20000000000002" height="144"/>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-4.01s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-6.57s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-9.12s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-11.68s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-14.23s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-16.79s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-19.34s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-21.9s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 720,2880 H 907.2 V 3024 H 720 Z" dur="23.000000000000004s" begin="-24.45s" repeatCount="indefinite" rotate="auto"/>
+        </use>
+        <text class="tp tpc-label" x="813.6" text-anchor="middle" y="2945" dominant-baseline="hanging">Perimeter Sparks</text>
+      </g>
+      <g class="tp tp-node tp-box tp-dashed tp-animate" style="--tp-animation-delay: -1.05s; --tp-animation-duration: 5s">
+        <rect class="tp tpc-shape" x="936" y="2880" width="201.6" height="144"/>
+        <text class="tp tpc-label" x="1036.8" text-anchor="middle" y="2945" dominant-baseline="hanging">Marching Ants</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="2928" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2933" dominant-baseline="hanging">Ping</text>
+        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2933" dominant-baseline="hanging">Spark</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="460.8" y="2928" width="230.4" height="24"/>
-        <text class="tp tpc-label" x="576" text-anchor="middle" y="2933" dominant-baseline="hanging">Moving ping</text>
+        <text class="tp tpc-label" x="576" text-anchor="middle" y="2933" dominant-baseline="hanging">Moving spark</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="2976" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2981" dominant-baseline="hanging">Chevron</text>
+        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2981" dominant-baseline="hanging">Ping</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="460.8" y="2976" width="230.4" height="24"/>
-        <text class="tp tpc-label" x="576" text-anchor="middle" y="2981" dominant-baseline="hanging">Destination</text>
-      </g>
-      <g class="tp tp-node tp-inline">
-        <rect class="tp tpc-shape" x="777.6" y="3000" width="273.6" height="24"/>
-        <text class="tp tpc-label" x="914.4000000000001" text-anchor="middle" y="3005" dominant-baseline="hanging">Moving chevrons</text>
+        <text class="tp tpc-label" x="576" text-anchor="middle" y="2981" dominant-baseline="hanging">Moving ping</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="3024" width="129.6" height="24"/>
-        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="3029" dominant-baseline="hanging">Packet</text>
+        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="3029" dominant-baseline="hanging">Chevron</text>
       </g>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="460.8" y="3024" width="230.4" height="24"/>
-        <text class="tp tpc-label" x="576" text-anchor="middle" y="3029" dominant-baseline="hanging">Moving payload</text>
+        <text class="tp tpc-label" x="576" text-anchor="middle" y="3029" dominant-baseline="hanging">Destination</text>
       </g>
       <g class="tp tp-node tp-inline">
-        <rect class="tp tpc-shape" x="0" y="3072" width="244.8" height="24"/>
-        <text class="tp tpc-label" x="122.4" text-anchor="middle" y="3077" dominant-baseline="hanging">Block chevron</text>
+        <rect class="tp tpc-shape" x="777.6" y="3048" width="273.6" height="24"/>
+        <text class="tp tpc-label" x="914.4000000000001" text-anchor="middle" y="3053" dominant-baseline="hanging">Moving chevrons</text>
       </g>
-      <g class="tp tp-edge tp-dashed tp-animate" style="--tp-animation-delay: -3.85s; --tp-animation-duration: 5s">
-        <path d="M 131.6,2844 L 458.8,2844" class="tp tpc-shape" marker-end="url(#tpc-arr-triangle)"/>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="0" y="3072" width="129.6" height="24"/>
+        <text class="tp tpc-label" x="64.8" text-anchor="middle" y="3077" dominant-baseline="hanging">Packet</text>
       </g>
-      <g class="tp tp-edge tp-spark tp-animate" style="--tp-animation-delay: -0.13s; --tp-animation-duration: 5s">
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="460.8" y="3072" width="230.4" height="24"/>
+        <text class="tp tpc-label" x="576" text-anchor="middle" y="3077" dominant-baseline="hanging">Moving payload</text>
+      </g>
+      <g class="tp tp-node tp-inline">
+        <rect class="tp tpc-shape" x="0" y="3120" width="244.8" height="24"/>
+        <text class="tp tpc-label" x="122.4" text-anchor="middle" y="3125" dominant-baseline="hanging">Block chevron</text>
+      </g>
+      <g class="tp tp-edge tp-dashed tp-animate" style="--tp-animation-delay: -0.13s; --tp-animation-duration: 5s">
         <path d="M 131.6,2892 L 458.8,2892" class="tp tpc-shape" marker-end="url(#tpc-arr-triangle)"/>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 131.6,2892 L 458.8,2892" dur="11.361111111111112s" begin="-0.3s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 131.6,2892 L 458.8,2892" dur="11.361111111111112s" begin="-2.57s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 131.6,2892 L 458.8,2892" dur="11.361111111111112s" begin="-4.84s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 131.6,2892 L 458.8,2892" dur="11.361111111111112s" begin="-7.12s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
-        </use>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
-          <animateMotion path="M 131.6,2892 L 458.8,2892" dur="11.361111111111112s" begin="-9.39s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
-        </use>
       </g>
-      <g class="tp tp-edge tp-ping tp-animate" style="--tp-animation-delay: -4.21s; --tp-animation-duration: 5s">
+      <g class="tp tp-edge tp-spark tp-animate" style="--tp-animation-delay: -4.21s; --tp-animation-duration: 5s">
         <path d="M 131.6,2940 L 458.8,2940" class="tp tpc-shape" marker-end="url(#tpc-arr-triangle)"/>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-ping" class="tp tpc-particle tp-ping">
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
           <animateMotion path="M 131.6,2940 L 458.8,2940" dur="11.361111111111112s" begin="-9.56s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
         </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 131.6,2940 L 458.8,2940" dur="11.361111111111112s" begin="-11.83s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 131.6,2940 L 458.8,2940" dur="11.361111111111112s" begin="-14.1s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 131.6,2940 L 458.8,2940" dur="11.361111111111112s" begin="-16.38s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
+        </use>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-spark" class="tp tpc-particle tp-spark">
+          <animateMotion path="M 131.6,2940 L 458.8,2940" dur="11.361111111111112s" begin="-18.65s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
+        </use>
       </g>
-      <g class="tp tp-edge tp-chevron tp-animate" style="--tp-animation-delay: -0.27s; --tp-animation-duration: 5s">
+      <g class="tp tp-edge tp-ping tp-animate" style="--tp-animation-delay: -0.27s; --tp-animation-duration: 5s">
         <path d="M 131.6,2988 L 458.8,2988" class="tp tpc-shape" marker-end="url(#tpc-arr-triangle)"/>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-ping" class="tp tpc-particle tp-ping">
           <animateMotion path="M 131.6,2988 L 458.8,2988" dur="11.361111111111112s" begin="-0.61s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
         </use>
       </g>
-      <g class="tp tp-edge tp-packet tp-animate" style="--tp-animation-delay: -4.03s; --tp-animation-duration: 5s">
+      <g class="tp tp-edge tp-chevron tp-animate" style="--tp-animation-delay: -4.03s; --tp-animation-duration: 5s">
         <path d="M 131.6,3036 L 458.8,3036" class="tp tpc-shape" marker-end="url(#tpc-arr-triangle)"/>
-        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-packet" class="tp tpc-particle tp-packet">
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
           <animateMotion path="M 131.6,3036 L 458.8,3036" dur="11.361111111111112s" begin="-9.15s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
         </use>
       </g>
-      <g class="tp tp-edge tp-block tp-chevron tp-animate" style="--tp-animation-delay: -2.08s; --tp-animation-duration: 5s">
-        <polygon class="tp tpc-shape" points="244.8,3093.0 909.0,3093.0 909.0,3048.0 916.0,3048.0 900.0,3026.0 884.0,3048.0 891.0,3048.0 891.0,3075.0 244.8,3075.0"/>
+      <g class="tp tp-edge tp-packet tp-animate" style="--tp-animation-delay: -3.90s; --tp-animation-duration: 5s">
+        <path d="M 131.6,3084 L 458.8,3084" class="tp tpc-shape" marker-end="url(#tpc-arr-triangle)"/>
+        <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-packet" class="tp tpc-particle tp-packet">
+          <animateMotion path="M 131.6,3084 L 458.8,3084" dur="11.361111111111112s" begin="-8.86s" repeatCount="indefinite" rotate="auto" keyPoints="0.030562347188264054;0.969437652811736" keyTimes="0;1" calcMode="linear"/>
+        </use>
+      </g>
+      <g class="tp tp-edge tp-block tp-chevron tp-animate" style="--tp-animation-delay: -2.60s; --tp-animation-duration: 5s">
+        <polygon class="tp tpc-shape" points="244.8,3141.0 909.0,3141.0 909.0,3096.0 916.0,3096.0 900.0,3074.0 884.0,3096.0 891.0,3096.0 891.0,3123.0 244.8,3123.0"/>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-10.29s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-12.89s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-11.28s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-13.88s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-12.27s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-14.87s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-13.26s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-15.86s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-14.25s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-16.85s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-15.24s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-17.84s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-16.23s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-18.83s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-17.22s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-19.82s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-18.21s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-20.81s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-19.2s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-21.8s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-20.2s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-22.8s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-21.19s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-23.79s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-22.18s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-24.78s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-23.17s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-25.77s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-24.16s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-26.76s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-25.15s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-27.75s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-26.14s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-28.74s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-27.13s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-29.73s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-28.12s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-30.72s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-29.11s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-31.71s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-30.1s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-32.7s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-31.09s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-33.69s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-32.08s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-34.68s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-33.07s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-35.67s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
         <use x="-10" y="-10" width="20" height="20" href="#tpc-particle-chevron" class="tp tpc-particle tp-chevron">
-          <animateMotion path="M 244.8,3084 L 900,3084 L 900,3026" dur="24.76388888888889s" begin="-34.06s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
+          <animateMotion path="M 244.8,3132 L 900,3132 L 900,3074" dur="24.76388888888889s" begin="-36.66s" repeatCount="indefinite" rotate="auto" keyPoints="0.014021312394840156;0.9859786876051598" keyTimes="0;1" calcMode="linear"/>
         </use>
       </g>
     </g>
     <g class="tp tp-node tp-region">
-      <rect class="tp tpc-shape" x="-14.4" y="3120" width="1267.2" height="192"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="3129" dominant-baseline="hanging">Animated Filters</text>
-      <g class="tp tp-node tp-box tp-sketch tp-animate" style="--tp-animation-delay: -3.89s; --tp-animation-duration: 5s" filter="url(#tpc-flt-sketch-animate-4)">
-        <use class="tp tpc-shape" x="0" y="3168" width="158.4" height="96" href="#tpc-sym-database"/>
+      <rect class="tp tpc-shape" x="-14.4" y="3168" width="1267.2" height="192"/>
+      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="3177" dominant-baseline="hanging">Animated Filters</text>
+      <g class="tp tp-node tp-box tp-sketch tp-animate" style="--tp-animation-delay: -0.92s; --tp-animation-duration: 5s" filter="url(#tpc-flt-sketch-animate-4)">
+        <use class="tp tpc-shape" x="0" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-sketch-animate-4" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
           <feTurbulence type="fractalNoise" baseFrequency="0.033" seed="3" result="noise"/>
           <feDisplacementMap scale="7" xChannelSelector="R" yChannelSelector="G" in="SourceGraphic" in2="noise" result="o1">
-            <animate attributeName="scale" values="7;-7;7" dur="5s" repeatCount="indefinite" begin="-3.89s"/>
+            <animate attributeName="scale" values="7;-7;7" dur="5s" repeatCount="indefinite" begin="-0.92s"/>
           </feDisplacementMap>
           <feTurbulence type="fractalNoise" baseFrequency="0.033" seed="39" result="noise1"/>
           <feDisplacementMap scale="7" xChannelSelector="R" yChannelSelector="G" in="o1" in2="noise1">
-            <animate attributeName="scale" values="0;7;-7;0" dur="5s" repeatCount="indefinite" begin="-3.89s"/>
+            <animate attributeName="scale" values="0;7;-7;0" dur="5s" repeatCount="indefinite" begin="-0.92s"/>
           </feDisplacementMap>
         </filter>
-        <text class="tp tpc-label" x="79.2" text-anchor="middle" y="3209" dominant-baseline="hanging">sketch</text>
+        <text class="tp tpc-label" x="79.2" text-anchor="middle" y="3257" dominant-baseline="hanging">sketch</text>
       </g>
-      <g class="tp tp-node tp-box tp-xkcd tp-animate" style="--tp-animation-delay: -1.78s; --tp-animation-duration: 5s" filter="url(#tpc-flt-xkcd-animate-5)">
-        <use class="tp tpc-shape" x="172.8" y="3168" width="158.4" height="96" href="#tpc-sym-database"/>
+      <g class="tp tp-node tp-box tp-xkcd tp-animate" style="--tp-animation-delay: -3.56s; --tp-animation-duration: 5s" filter="url(#tpc-flt-xkcd-animate-5)">
+        <use class="tp tpc-shape" x="172.8" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-xkcd-animate-5" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
           <feTurbulence type="fractalNoise" baseFrequency="0.033" seed="3" result="noise"/>
           <feDisplacementMap scale="5" xChannelSelector="R" yChannelSelector="G" in="SourceGraphic" in2="noise" result="o1">
-            <animate attributeName="scale" values="5;-5;5" dur="5s" repeatCount="indefinite" begin="-1.78s"/>
+            <animate attributeName="scale" values="5;-5;5" dur="5s" repeatCount="indefinite" begin="-3.56s"/>
           </feDisplacementMap>
           <feTurbulence type="fractalNoise" baseFrequency="0.033" seed="39" result="noise1"/>
           <feDisplacementMap scale="5" xChannelSelector="R" yChannelSelector="G" in="o1" in2="noise1">
-            <animate attributeName="scale" values="0;5;-5;0" dur="5s" repeatCount="indefinite" begin="-1.78s"/>
+            <animate attributeName="scale" values="0;5;-5;0" dur="5s" repeatCount="indefinite" begin="-3.56s"/>
           </feDisplacementMap>
         </filter>
-        <text class="tp tpc-label" x="252" text-anchor="middle" y="3209" dominant-baseline="hanging">xkcd</text>
+        <text class="tp tpc-label" x="252" text-anchor="middle" y="3257" dominant-baseline="hanging">xkcd</text>
       </g>
-      <g class="tp tp-node tp-box tp-chalk tp-animate" style="--tp-animation-delay: -3.33s; --tp-animation-duration: 5s" filter="url(#tpc-flt-chalk-animate-6)">
-        <use class="tp tpc-shape" x="360" y="3168" width="158.4" height="96" href="#tpc-sym-database"/>
+      <g class="tp tp-node tp-box tp-chalk tp-animate" style="--tp-animation-delay: -3.70s; --tp-animation-duration: 5s" filter="url(#tpc-flt-chalk-animate-6)">
+        <use class="tp tpc-shape" x="360" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-chalk-animate-6" x="-15%" y="-15%" width="130%" height="130%" filterUnits="userSpaceOnUse">
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise">
-            <animate attributeName="baseFrequency" values="0.88;0.92" dur="5s" repeatCount="indefinite" begin="-3.33s"/>
+            <animate attributeName="baseFrequency" values="0.88;0.92" dur="5s" repeatCount="indefinite" begin="-3.70s"/>
           </feTurbulence>
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
-        <text class="tp tpc-label" x="439.2" text-anchor="middle" y="3209" dominant-baseline="hanging">chalk</text>
+        <text class="tp tpc-label" x="439.2" text-anchor="middle" y="3257" dominant-baseline="hanging">chalk</text>
       </g>
-      <g class="tp tp-node tp-box tp-shadow tp-animate" style="--tp-animation-delay: -0.89s; --tp-animation-duration: 5s" filter="url(#tpc-flt-shadow-animate-7)">
-        <use class="tp tpc-shape" x="547.2" y="3168" width="158.4" height="96" href="#tpc-sym-database"/>
+      <g class="tp tp-node tp-box tp-shadow tp-animate" style="--tp-animation-delay: -4.95s; --tp-animation-duration: 5s" filter="url(#tpc-flt-shadow-animate-7)">
+        <use class="tp tpc-shape" x="547.2" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-shadow-animate-7" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
           <feDropShadow dx="3" dy="3" stdDeviation="2" flood-color="black" flood-opacity="0.5">
             <animate attributeName="dx" values="3;5.2;2.4;3.6;3" keyTimes="0;0.18;0.46;0.73;1" dur="5s" begin="0s" repeatCount="indefinite"/>
@@ -1598,13 +1621,13 @@
             <animate attributeName="stdDeviation" values="2;2.8;1.6;2.4;2" keyTimes="0;0.16;0.43;0.74;1" dur="5s" begin="0s" repeatCount="indefinite"/>
           </feDropShadow>
         </filter>
-        <text class="tp tpc-label" x="626.4000000000001" text-anchor="middle" y="3209" dominant-baseline="hanging">shadow</text>
+        <text class="tp tpc-label" x="626.4000000000001" text-anchor="middle" y="3257" dominant-baseline="hanging">shadow</text>
       </g>
-      <g class="tp tp-node tp-box tp-neon tp-animate" style="--tp-animation-delay: -3.25s; --tp-animation-duration: 5s" filter="url(#tpc-flt-neon-animate-8)">
-        <use class="tp tpc-shape" x="734.4" y="3168" width="158.4" height="96" href="#tpc-sym-database"/>
+      <g class="tp tp-node tp-box tp-neon tp-animate" style="--tp-animation-delay: -0.38s; --tp-animation-duration: 5s" filter="url(#tpc-flt-neon-animate-8)">
+        <use class="tp tpc-shape" x="734.4" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-neon-animate-8" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
           <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur">
-            <animate attributeName="stdDeviation" values="4;4;0.3;4;1;4;4;0.2;4" keyTimes="0;0.62;0.64;0.68;0.70;0.73;0.90;0.92;1" calcMode="discrete" dur="5s" repeatCount="indefinite" begin="-3.25s"/>
+            <animate attributeName="stdDeviation" values="4;4;0.3;4;1;4;4;0.2;4" keyTimes="0;0.62;0.64;0.68;0.70;0.73;0.90;0.92;1" calcMode="discrete" dur="5s" repeatCount="indefinite" begin="-0.38s"/>
           </feGaussianBlur>
 
           <feComponentTransfer in="blur" result="glow">
@@ -1618,15 +1641,15 @@
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
-        <text class="tp tpc-label" x="813.6" text-anchor="middle" y="3209" dominant-baseline="hanging">neon</text>
+        <text class="tp tpc-label" x="813.6" text-anchor="middle" y="3257" dominant-baseline="hanging">neon</text>
       </g>
-      <g class="tp tp-node tp-box tp-glow tp-animate" style="--tp-animation-delay: -0.19s; --tp-animation-duration: 5s" filter="url(#tpc-flt-glow-animate-9)">
-        <use class="tp tpc-shape" x="921.6" y="3168" width="158.4" height="96" href="#tpc-sym-database"/>
+      <g class="tp tp-node tp-box tp-glow tp-animate" style="--tp-animation-delay: -2.55s; --tp-animation-duration: 5s" filter="url(#tpc-flt-glow-animate-9)">
+        <use class="tp tpc-shape" x="921.6" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-glow-animate-9" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
           <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
           <feComponentTransfer in="blur" result="glow">
             <feFuncA type="linear" slope="1.6">
-              <animate attributeName="slope" values="1.6;1.2;2.0;1.6" dur="5s" repeatCount="indefinite" begin="-0.19s"/>
+              <animate attributeName="slope" values="1.6;1.2;2.0;1.6" dur="5s" repeatCount="indefinite" begin="-2.55s"/>
             </feFuncA>
           </feComponentTransfer>
 
@@ -1635,7 +1658,7 @@
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
-        <text class="tp tpc-label" x="1000.8000000000001" text-anchor="middle" y="3209" dominant-baseline="hanging">glow</text>
+        <text class="tp tpc-label" x="1000.8000000000001" text-anchor="middle" y="3257" dominant-baseline="hanging">glow</text>
       </g>
     </g>
   </g>

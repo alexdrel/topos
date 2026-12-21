@@ -36,6 +36,8 @@ export const EIDOS_VALUES = {
   textHorizontal: ["center", "left", "right", "start", "end", "third", "two-thirds", "twothirds", "1/3", "2/3", "quarter", "three-quarters", "1/4", "3/4"],
   textVertical: ["middle", "top", "bottom", "ceiling"],
   textAlign: ["align-left", "align-center", "align-right"],
+  textSize: ["medium", "xx-small", "x-small", "small", "large", "x-large", "xx-large", "xxx-large", "smaller", "larger"],
+  textStyle: ["no-slant", "italic", "oblique"],
 } as const;
 
 /**
@@ -56,8 +58,8 @@ export const EIDOS_PROPERTIES = {
   // URL assigned to the entity and resolved links.
   link: ["href"],
 
-  // CSS font family and weight values.
-  typography: ["font", "font-weight"],
+  // CSS font family, weight, size, and ligature values.
+  typography: ["font", "font-weight", "font-size", "font-variant-ligatures"],
 
   // Exact CSS/SVG paints that bypass Eidos palette mixing.
   paint: ["fill-color", "stroke-color", "label-color"],
@@ -82,7 +84,7 @@ export const EIDOS_SCOPES = new Set<EidosScope>(SCOPE_NAMES);
 
 export type EidosMap = EidosAxes & { [K in EidosScope]?: EidosAxes };
 
-export function textEidosValue<A extends "Horizontal" | "Vertical" | "Align">(entity: { eidos?: EidosMap }, axis: A): EidosAxes[`text${A}`] {
+export function textEidosValue<A extends "Horizontal" | "Vertical" | "Align" | "Size" | "Style">(entity: { eidos?: EidosMap }, axis: A): EidosAxes[`text${A}`] {
   const key = `text${axis}` as const;
   return entity.eidos?.label?.[key] ?? entity.eidos?.[key];
 }

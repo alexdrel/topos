@@ -1,0 +1,44 @@
+                                      # UnREST at Work
+ Both browsers send
+ `SELECT * FROM issues WHERE status = $1`
+                                  ╭─Regress──────────────────╮             ╭─PostgreSQL──────────────╮
+╭─Alice's browser─────╮           │                          │             │                         │
+│                     │           │  Verify caller's JWT     │             │                         │
+│                     │           │                          │             │  Published view: issues │
+│  My open issues     │◀──HTTP───▶│  [ Alice ]      [ Bob ]  │             │                         │
+│                     │           │                          │             │                         │
+│  3 rows returned    │           │  Validate Mini-SQL       │             │                         │
+╰─────────────────────╯           │  Bind parameters         │             │  Enforce role grants ⏎  │
+                                  │  Attach signed claims    ├─────SQL─────▶  Filter rows by         │
+                                  │                          │             │  caller identity¶       │
+╭─Bob's browser───────╮           │  Enforce limits and      │             │                         │
+│                     │           │  timeouts¶               │             │ ┌─────────────────────┐ │
+│                     │           │                          ◀────data─────┤ │                     │ │
+│  My open issues     │◀──HTTP───▶│                          │             │ │    Private tables   │ │
+│                     │           │  Measure resource usage  │             │ │                     │ │
+│  8 rows returned    │           │  Settle and record cost  │             │ └─────────────────────┘ │
+╰──────┬──────────────╯           │                          │             │                         │
+       ┆                          ╰──────────────────┬───────╯             ╰───────────────△─────────╯
+       ┆                                      △      ┆                                     ┆
+       ┆                                      ┆      ╰┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+       ▽                                      ▽                                            ┆
+╭──Auth─Service───────╮           ╭─Lepta────────────────────╮             ╭─Ledger────────▽─────────╮
+│                     │           │                          │             │                         │
+│     Issue JWT       │           │     Consumer budgets     │             │       Usage history     │
+│                     │           │                          │             │                         │
+╰─────────────────────╯           ╰──────────────────────────╯             ╰─────────────────────────╯
+
+:legend width=1100 bg=white theme=light
+/ > *: label=bold, large
+[Alice's browser]: @browser fill-color=#ffdb97
+[Bob's browser]: @browser fill-color=#b5dce9
+Regress: fill-color=#c8e5d7
+PostgreSQL: fill-color=#cddaf1
+[Private tables]: @database fill=none
+Alice: fill-color=#ffdb97
+Bob: fill-color=#b5dce9
+Auth%: pill "Auth Service · optional" fill-color=#d8dee5
+Lepta: "Lepta · optional" fill-color=#ead5ef
+Ledger: @file "Ledger · Parquet files · optional" fill-color=#f7d5bd
+* -> Auth%: "External sign-in" right
+%optional%: label=single, italic

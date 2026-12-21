@@ -1,4 +1,4 @@
-import { Edge } from "../topos.ts";
+import { Edge, Node } from "../topos.ts";
 import { EIDOS_VALUES, textEidosValue } from "../eidos.ts";
 import { contains, Dir, intersectRectBoundary, Loc, midpoint, Point, Rect, simplifyPath } from "../geo.ts";
 import { appendChild, XmlEl } from "../jsonml/jsonml.ts";
@@ -6,7 +6,7 @@ import { svgEl } from "../jsonml/svg.ts";
 import { parseUnitRatio } from "../legend/value.ts";
 import { clsx, clsxSet } from "../clsx.ts";
 import { CHAR_HEIGHT, CHAR_WIDTH, nodeRenderedBoundsPx, toPx } from "./geometry.ts";
-import { INSET_PX, lineAlignmentAttrs, measureText, renderFormattedLines } from "./alignment.ts";
+import { hasBoldLabel, INSET_PX, labelFontSize, labelFontStyle, lineAlignmentAttrs, measureText, renderFormattedLines } from "./alignment.ts";
 import { animation } from "./animation.ts";
 import { addEidosClasses, entityStyle, injectLocalAssets, Registry, resolveFilter, resolveMarker } from "./svg.ts";
 
@@ -37,7 +37,7 @@ function resolveCorner(corner?: Corner): { radius: number; mode: CornerMode } {
 
 const toCenterPx = (point: Loc) => toPx({ x: point.x + 0.5, y: point.y + 0.5 });
 
-export function renderEdge(edge: Edge, parentGroup: XmlEl, registry: Registry) {
+export function renderEdge(edge: Edge, parentGroup: XmlEl, registry: Registry, parent: Node) {
   const gClassSet = clsxSet("tp", "tp-edge", edge.classes);
   addEidosClasses(gClassSet, edge.eidos, registry);
   const { points, labelPoints, preservesAuthoredGeometry, isBlockArrow } = resolveEdgeGeometry(edge);
@@ -71,22 +71,25 @@ export function renderEdge(edge: Edge, parentGroup: XmlEl, registry: Registry) {
   }
 
   edgeGroup.push(...anime.particles);
-  renderEdgeLabel(edge, labelPoints, preservesAuthoredGeometry, isBlockArrow, edgeGroup, registry);
+  renderEdgeLabel(edge, labelPoints, preservesAuthoredGeometry, isBlockArrow, edgeGroup, registry, parent);
 }
 
-function renderEdgeLabel(edge: Edge, points: Point[], preservesAuthoredGeometry: boolean, isBlockArrow: boolean, edgeGroup: XmlEl, registry: Registry) {
+function renderEdgeLabel(edge: Edge, points: Point[], preservesAuthoredGeometry: boolean, isBlockArrow: boolean, edgeGroup: XmlEl, registry: Registry, parent: Node) {
   if (!edge.segmentedText) return;
 
   const rawLabel = edge.rawLabels?.[0];
   const authored = rawLabel && preservesAuthoredGeometry ? toPx(midpoint(rawLabel)) : undefined;
   const position = resolveEdgeLabelPosition(edge, points, authored ?? calculateMidpoint(points), isBlockArrow);
   const lines = edge.segmentedText.length ? edge.segmentedText : [[{ text: edge.label?.trim() ?? "" }]];
-  const lineAttrs = lineAlignmentAttrs(textEidosValue(edge, "Align"), "middle", position.anchor, position.x, measureText(lines).width * CHAR_WIDTH);
+  const size = labelFontSize(edge, 12, parent);
+  const width = measureText(lines, hasBoldLabel(edge)).width * CHAR_WIDTH * ((size ?? 12) / 12);
+  const lineAttrs = lineAlignmentAttrs(textEidosValue(edge, "Align"), "middle", position.anchor, position.x, width);
 
   const label = svgEl("text", {
     x: position.x,
     y: position.y,
     class: "tp tpc-label",
+    style: labelFontStyle(edge, size),
     "text-anchor": position.anchor,
     "dominant-baseline": position.baseline ?? (isBlockArrow ? "middle" : undefined),
   });

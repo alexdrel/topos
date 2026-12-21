@@ -685,6 +685,8 @@ Everything after `:` describes the entities matched by the selector. A rule may 
 | `scope=value,...`                           | Restricts typed values to a visual channel                            | `Service: fill=blue,soft label=strong`       |
 | `fill-color`, `stroke-color`, `label-color` | Assigns an exact CSS color, bypassing the Topos palette               | `Service: fill-color=#203746`                |
 | `font`, `font-weight`                       | Assigns an entity-level CSS font family or weight                     | `Note: font="IBM Plex Mono" font-weight=600` |
+| `font-size`                                 | Sets the matched label's size in SVG pixels without inheriting        | `FiGlet: font-size=50` |
+| `font-variant-ligatures`                    | Sets CSS ligature options for the matched label                       | `Code: font-variant-ligatures=none` |
 | `reset`                                     | Clears style values accumulated earlier for the selected entity       | `Service: reset`                             |
 
 The base scopes are `fill=`, `stroke=`, and `label=`; edge markers use `head=` and `tail=`. Their accepted values are grouped in the tables below.
@@ -741,6 +743,29 @@ Named values place a complete text block within its entity; line alignment contr
 | Line alignment      | `align-left`, `align-center`, `align-right`                                                                                            |
 
 Exact placement uses `left=`, `center=`, `right=`, `top=`, or `middle=` with a percentage, a numeric map-column or map-row offset, or `map` to preserve the corresponding coordinate authored in the map. The horizontal properties anchor the block by its left edge, center, or right edge respectively. `leading=` controls spacing between lines. Placement and alignment values may also be grouped in `label=`.
+
+Label sizes use CSS keywords, scaled from the default size for each kind of label.
+
+| Keyword | % of default |
+| --- | ---: |
+| `xx-small` | 60% |
+| `x-small` | 75% |
+| `small` | 88.9% (8/9) |
+| `medium` | 100% |
+| `large` | 120% |
+| `x-large` | 150% |
+| `xx-large` | 200% |
+| `xxx-large` | 300% |
+
+Set a keyword with `label=x-large`. An explicit `font-size` takes precedence and applies only to the matched label. Use a positive number for SVG pixels or a positive percentage of the enclosing label's effective size. For example, `font-size=125%` inside a box sized at 20 px gives 25 px.
+
+`label=smaller` and `label=larger` step down or up from the enclosing label's size keyword. For a numeric size or past the ends of the keyword scale, they divide or multiply by 1.2. At the top level of an untitled diagram, these relative values use the matched label's default size as their reference. A label with no size rule uses its own default.
+
+Use `label=italic` or `label=oblique` to slant the whole label and `label=bold` to make it bold. These values compose with size, as in `label=large,bold,italic`. Bare `bold` applies to the stroke. Use `font-weight=600` for an explicit weight, which takes precedence over `label=bold`.
+
+Label weights reuse the stroke weight keywords under `label=`. Use `dotted` for 300, `dashed` for 400, `bold` for 600, and `double` for 900. `single` resets to the configured weight, which defaults to 500. Use an explicit `font-weight` for other values such as 700.
+
+Use `label=medium,no-slant,single` to reset the three label Eidos axes. Each token also works on its own. An explicit `font-size` still takes precedence.
 
 #### Abstract Edges and Routing
 
