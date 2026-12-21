@@ -6,7 +6,7 @@ import { svgEl } from "../jsonml/svg.ts";
 import { parseUnitRatio } from "../legend/value.ts";
 import { clsx, clsxSet } from "../clsx.ts";
 import { CHAR_HEIGHT, CHAR_WIDTH, nodeRenderedBoundsPx, toPx } from "./geometry.ts";
-import { hasBoldLabel, INSET_PX, labelFontSize, labelFontStyle, lineAlignmentAttrs, measureText, renderFormattedLines } from "./alignment.ts";
+import { hasBoldLabel, INSET_PX, labelFontSize, labelFontStyle, lineAlignmentAttrs, measureText, renderFormattedLines, sideLabelInset } from "./alignment.ts";
 import { animation } from "./animation.ts";
 import { addEidosClasses, entityStyle, injectLocalAssets, Registry, resolveFilter, resolveMarker } from "./svg.ts";
 
@@ -85,9 +85,9 @@ function renderEdgeLabel(
 ) {
   if (!edge.segmentedText) return;
 
-  const rawLabel = edge.rawLabels?.[0];
-  const authored = rawLabel && preservesAuthoredGeometry ? toPx(midpoint(rawLabel)) : undefined;
-  const position = resolveEdgeLabelPosition(edge, points, authored ?? calculateMidpoint(points), isBlockArrow);
+  const authoredLabel = preservesAuthoredGeometry ? edge.rawLabels?.[0] : undefined;
+  const fallback = authoredLabel ? toPx(midpoint(authoredLabel)) : calculateMidpoint(points);
+  const position = resolveEdgeLabelPosition(edge, points, fallback, isBlockArrow, authoredLabel);
   const lines = edge.segmentedText.length ? edge.segmentedText : [[{ text: edge.label?.trim() ?? "" }]];
   const size = labelFontSize(edge, 12, parent);
   const width = measureText(lines, hasBoldLabel(edge)).width * CHAR_WIDTH * ((size ?? 12) / 12);
@@ -111,6 +111,7 @@ function resolveEdgeLabelPosition(
   points: Point[],
   fallback: Point,
   isBlockArrow: boolean,
+  authoredLabel?: Rect,
 ): Point & { anchor: "start" | "middle" | "end"; baseline?: "hanging" | "middle" } {
   const defaultY = fallback.y + (isBlockArrow ? 1 : -4);
   if (edge.polyline.length < 2) return { x: fallback.x, y: defaultY, anchor: "middle" };
@@ -119,7 +120,7 @@ function resolveEdgeLabelPosition(
   const right = Math.max(...points.map((point) => point.x));
   const top = Math.min(...points.map((point) => point.y));
   const bottom = Math.max(...points.map((point) => point.y));
-  const xAxis = textEidosValue(edge, "Horizontal");
+  let xAxis = textEidosValue(edge, "Horizontal");
   const yAxis = textEidosValue(edge, "Vertical");
   const explicitLeft = edgeCoordinate(edge.properties?.left, left, right - left, CHAR_WIDTH);
   const explicitCenter = edgeCoordinate(edge.properties?.center, left, right - left, CHAR_WIDTH);
@@ -130,6 +131,18 @@ function resolveEdgeLabelPosition(
   const pathY = explicitY ?? (yAxis === "top" ? top : yAxis === "bottom" ? bottom : fallback.y);
   let y = explicitY ?? (yAxis === "top" ? top - 4 : yAxis === "bottom" ? bottom - 4 : defaultY);
 
+  const mapSpan = authoredLabel ? pathSpanAtY(edge.polyline, authoredLabel.y) : undefined;
+  const verticalLabel = mapSpan && mapSpan.left === mapSpan.right;
+  let lateralInset = INSET_PX;
+  if (authoredLabel && verticalLabel && !xAxis && explicitX === undefined) {
+    const column = mapSpan.left;
+    const first = authoredLabel.x;
+    const last = first + authoredLabel.w - 1;
+    if (column < first || (column === first && first < last)) xAxis = "right";
+    else if (column > last || (column === last && first < last)) xAxis = "left";
+    if (xAxis) lateralInset = sideLabelInset(Math.min(Math.abs(column - first), Math.abs(column - last)) - 1);
+  }
+
   if (explicitX !== undefined || xAxis === "left" || xAxis === "right") {
     const span = pathSpanAtY(points, pathY) ?? { left: fallback.x, right: fallback.x };
     const horizontal = span.left < span.right;
@@ -138,11 +151,12 @@ function resolveEdgeLabelPosition(
     const baseline = explicitMiddle !== undefined || lateral ? "middle" : explicitTop !== undefined ? "hanging" : undefined;
     if (explicitX !== undefined) return { x: explicitX, y, anchor: explicitCenter !== undefined ? "middle" : "start", baseline };
     if (xAxis === "left") {
-      return { x: span.left + (horizontal ? INSET_PX : -INSET_PX), y, anchor: horizontal ? "start" : "end", baseline };
+      return { x: span.left + (horizontal ? INSET_PX : -lateralInset), y, anchor: horizontal ? "start" : "end", baseline };
     }
-    return { x: span.right + (horizontal ? -INSET_PX : INSET_PX), y, anchor: horizontal ? "end" : "start", baseline };
+    return { x: span.right + (horizontal ? -INSET_PX : lateralInset), y, anchor: horizontal ? "end" : "start", baseline };
   }
-  return { x: fallback.x, y, anchor: "middle" };
+  const centerOnRow = verticalLabel && explicitY === undefined && yAxis !== "top" && yAxis !== "bottom";
+  return { x: fallback.x, y: centerOnRow ? pathY : y, anchor: "middle", baseline: centerOnRow ? "middle" : undefined };
 }
 
 function edgeCoordinate(value: string | undefined, start: number, size: number, scale: number): number | undefined {

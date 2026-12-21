@@ -148,7 +148,7 @@ Use edge labels when they add non-trivial information.
 
 A title embedded in the top border becomes the box label. Text inside the box is content.
 
-Place an edge label on the edge itself. For a vertical edge, the label crosses the line.
+Place horizontal edge labels on the edge itself. For a vertical arrow, place the label on either side of a straight segment, with up to two spaces between the label and the line. A label can also cross a vertical line.
 
 ```topos
 ┌──Frontend───┐               ┌──Gateway──┐
@@ -156,8 +156,7 @@ Place an edge label on the edge itself. For a vertical edge, the label crosses t
 │    React    ├────HTTPS─────▶│   nginx   │
 │             │               │           │
 └─────────────┘               └─────┬─────┘
-                                    │
-                                   SQL
+                                    │ SQL
                                     │
                                     ▼
                               ┌──Database──┐

@@ -612,6 +612,10 @@ The `.topos` file or Markdown fence remains the durable, editable source. SVG is
 
 Map-line characters determine weight, dots or dashes, corners, arrowheads, and hubs. Use the Diagram Editor's **Style** and **Glyph** controls to explore the supported characters without memorizing them.
 
+A single-line label can sit on either side of a straight vertical edge segment, with up to two spaces between the line and the text. The edge's total horizontal span must be no wider than the label. Labels that cross the line also work. If two edges qualify, the first one traced owns the label.
+
+For hub labels and labels alongside vertical edges, each authored space adds six units to the rendered inset.
+
 #### Geometric Shapes
 
 Map forms provide convenient geometry directly in the source. A Legend value can apply the same silhouette to another box without changing its map form.

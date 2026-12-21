@@ -119,19 +119,11 @@ function skipTextTrace(traces: TraceBox[], txt: TraceBox): boolean {
     txt.type = "label";
     txt.parent = parent;
     (parent.rawLabels ??= []).push(txt);
-    if (parent.type === "line") {
-      parent.x = Math.min(parent.x, txt.x);
-      parent.y = Math.min(parent.y, txt.y);
-      parent.w = Math.max(parent.w, txt.x + txt.w - parent.x);
-      parent.h = Math.max(parent.h, txt.y + txt.h - parent.y);
-    }
     return false;
   }
 
   // 2. Plain text — try to merge as multiline continuation of previous text trace
-  const line = txt.text!;
-
-  const headerMatch = /^(#{1,3})\s/.exec(line);
+  const headerMatch = /^(#{1,3})\s/.exec(txt.text!);
   if (headerMatch) {
     txt.header = headerMatch[1].length;
     return false;

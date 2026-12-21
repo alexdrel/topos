@@ -7,13 +7,18 @@ import { svgEl, TextAttrs, TspanAttrs } from "../jsonml/svg.ts";
 import { CHAR_HEIGHT, CHAR_WIDTH } from "./geometry.ts";
 import { EIDOS_PROPERTIES } from "../eidos.ts";
 
+const DEFAULT_FONT_SIZE = 14;
+const DEFAULT_LEADING_PX = 16.8;
+
 const SNAP_EPSILON = 1.0;
 const SNAP_EPSILON_BOX_RATIO = 0.1;
 const V_SNAP_EPSILON = 0.75;
 export const INSET_PX = 12;
 
-const DEFAULT_FONT_SIZE = 14;
-const DEFAULT_LEADING_PX = 16.8;
+export function sideLabelInset(gap: number): number {
+  return INSET_PX / 2 * (1 + Math.max(0, gap));
+}
+
 type AbsoluteTextSize = Exclude<NonNullable<EidosAxes["textSize"]>, "smaller" | "larger">;
 const LABEL_SIZE_PERCENT: Record<AbsoluteTextSize, number> = {
   "xx-small": 60,
@@ -175,7 +180,6 @@ function vAlignFactor(align: VAlign): number {
   return align === "hanging" ? 0 : align === "middle" ? 0.5 : 1;
 }
 
-/** Pixel height of a multi-line text block. */
 /**
  * Clamp a resolved HSlot so the label block doesn't overflow the px content area.
  * Only applied when horizontal position was auto-detected (not explicitly set).
@@ -267,7 +271,10 @@ function resolveHorizontal(node: Node, container: Node, mapRect: Rect, pxRect: R
     else if (node.nodeType === "region") slot = H_SLOTS.left;
     else if (node.nodeType === "hub" && node.rawLabels?.[0]) {
       const primaryLabel = node.rawLabels[0];
-      slot = primaryLabel.x + primaryLabel.w / 2 < node.x + node.w / 2 ? H_SLOTS_HUB.left : H_SLOTS_HUB.right;
+      const onLeft = primaryLabel.x < node.x;
+      const gap = onLeft ? node.x - primaryLabel.x - primaryLabel.w : primaryLabel.x - node.x - node.w;
+      const inset = sideLabelInset(gap);
+      slot = onLeft ? { ...H_SLOTS_HUB.left, offset: -inset } : { ...H_SLOTS_HUB.right, offset: inset };
     } else {
       const hasBorder = container.nodeType === "box";
       const { mapCenter, mapWidth } = resolveMapMetricsH(node, mapRect, hasBorder);

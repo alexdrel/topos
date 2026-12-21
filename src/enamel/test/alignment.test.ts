@@ -23,6 +23,22 @@ function getNoteInBox(svgTree: ReturnType<typeof buildSvgTree>, boxNdx = 0, note
   return matchChildEl(note, "text", { class: "tpc-label" });
 }
 
+test("svg: adjacent vertical edge labels anchor on their authored side", () => {
+  const diagram = `\
+    ╷             ╷
+Left│             │ Right
+    ▼             ▼`;
+  const svg = buildSvgTree(parseTopos(diagram));
+  const left = getLabel(svg, "tp-edge", 0);
+  const right = getLabel(svg, "tp-edge", 1);
+  assertEquals(attrs(left)["text-anchor"], "end");
+  assertEquals(attrs(right)["text-anchor"], "start");
+  assertEquals(attrs(left)["dominant-baseline"], "middle");
+  assertEquals(attrs(right)["dominant-baseline"], "middle");
+  assertEquals(attrs(left).x, 4.5 * CHAR_WIDTH - (INSET_PX - 6));
+  assertEquals(attrs(right).x, 18.5 * CHAR_WIDTH + INSET_PX);
+});
+
 // Assert that all tspans inside a note <text> element:
 //   1. have an explicit numeric x attribute (prevents the staggering bug where
 //      undefined x causes SVG to continue the cursor from the previous line end)
@@ -380,6 +396,19 @@ test("alignment: hub label left and right of hub", () => {
   const label2 = matchChildEl(hub2, "text", { class: "tpc-label" });
   assertEquals(attrs(label2)["text-anchor"], "start");
   assertEquals(attrs(label2).dx, undefined);
+});
+
+test("alignment: authored hub label gaps use six-unit steps", () => {
+  const diagram = `\
+●Touch
+
+● One
+
+●  Two`;
+  const svg = buildSvgTree(parseTopos(diagram));
+  const positions = [0, 1, 2].map((i) => Number(attrs(getLabel(svg, "tp-hub", i)).x));
+  assertAlmostEquals(positions[1] - positions[0], 6);
+  assertAlmostEquals(positions[2] - positions[1], 6);
 });
 
 // ─── Region Label ───────────────────────────────────────────────────────────────

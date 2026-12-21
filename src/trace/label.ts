@@ -1,5 +1,5 @@
 import { TextGrid } from "./text-grid.ts";
-import { Dir, eqLoc, Loc, naturalOrder, simplifyPath } from "../geo.ts";
+import { Dir, eqLoc, isVertical, Loc, naturalOrder, simplifyPath } from "../geo.ts";
 import { Trait } from "../grammar.ts";
 import { TraceBox } from "./types.ts";
 import { isBoxHorizontalLine } from "../stacked-box.ts";
@@ -99,32 +99,40 @@ export function isLabelAssociated(traces: TraceBox[], label: TraceBox, parent: T
   if (label.w <= 0 || label.h !== 1) return false;
   if (parent.type === "box") {
     return isBoxLabelEdge(parent, label);
-  } else if (parent.type === "line" && parent.path) {
+  } else if (parent.type === "line" && parent.path?.length) {
     const vertices = simplifyPath(parent.path);
-    let onPath = false;
-    for (let i = 0; i < label.w; i++) {
-      const pt = { x: label.x + i, y: label.y };
-      if (vertices.some((tp) => tp.x === pt.x && tp.y === pt.y)) return false;
-      if (parent.path.some((tp) => tp.x === pt.x && tp.y === pt.y)) onPath = true;
-    }
-    return onPath;
+    if (vertices.some((point) => coversLabelCell(label, point))) return false;
+    if (parent.path.some((point) => coversLabelCell(label, point))) return true;
+    return parent.w - 1 <= label.w && isAdjacentArrowLabel(traces, label, parent.path);
   } else if (parent.type === "hub") {
-    const gx = parent.x;
-    const gy = parent.y;
-    if (label.y !== gy) return false;
-    const toRight = label.x >= gx + 1 && label.x <= gx + 3;
-    const toLeft = label.x + label.w >= gx - 2 && label.x + label.w <= gx;
-    if (!toRight && !toLeft) return false;
-
-    const labelEnd = label.x + label.w;
-    const gapStart = toRight ? gx + 1 : labelEnd;
-    const gapEnd = toRight ? label.x : gx;
-    for (let x = gapStart; x < gapEnd; x++) {
-      if (!isEmpty(traces, { x, y: gy })) return false;
-    }
-    return true;
+    return isSideLabel(traces, label, parent, 2);
   }
   return false;
+}
+
+function coversLabelCell(label: TraceBox, point: Loc): boolean {
+  return point.y === label.y && label.x <= point.x && point.x < label.x + label.w;
+}
+
+function isAdjacentArrowLabel(traces: TraceBox[], label: TraceBox, path: Loc[]): boolean {
+  for (let i = 1; i < path.length - 1; i++) {
+    if (isVertical(path, i) && isSideLabel(traces, label, path[i], 2)) return true;
+  }
+  return false;
+}
+
+function isSideLabel(traces: TraceBox[], label: TraceBox, point: Loc, maxGap: number): boolean {
+  if (label.y !== point.y) return false;
+  const labelEnd = label.x + label.w;
+  const toRight = label.x > point.x;
+  const gapStart = toRight ? point.x + 1 : labelEnd;
+  const gapEnd = toRight ? label.x : point.x;
+  const gap = gapEnd - gapStart;
+  if (gap < 0 || gap > maxGap) return false;
+  for (let x = gapStart; x < gapEnd; x++) {
+    if (!isEmpty(traces, { x, y: point.y })) return false;
+  }
+  return true;
 }
 
 function isEmpty(traces: TraceBox[], loc: Loc): boolean {

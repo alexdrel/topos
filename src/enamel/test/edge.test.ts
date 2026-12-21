@@ -7,6 +7,7 @@ import { attrs, children, tag, textContent, XmlEl } from "../../jsonml/jsonml.ts
 import { matchChildEl } from "../../jsonml/assert.ts";
 import { CHAR_HEIGHT, CHAR_WIDTH, nodeToRectPx } from "../geometry.ts";
 import { toPathStr } from "../edge.ts";
+import { INSET_PX } from "../alignment.ts";
 
 const getRadiusFromD = (d: string) => {
   if (!d.includes("Q")) return 0;
@@ -343,6 +344,56 @@ el2: right
 
   assert(Number(attrs(placements.el1.label).x) < placements.el1.pathX);
   assert(Number(attrs(placements.el2.label).x) > placements.el2.pathX);
+});
+
+test("svg: touching vertical edge labels sit closer without moving rows", () => {
+  for (
+    const rows of [
+      ["      Right", "      │Right", "      │ Right", "      │  Right", "    Right"],
+      ["   Left", "  Left│", " Left │", "Left  │", "     Left"],
+    ]
+  ) {
+    const stem = "      ";
+    const placements = rows.map((row) => {
+      const diagram = [stem + "╷", stem + "│", row, stem + "│", stem + "▼"].join("\n");
+      const svgTree = buildSvgTree(parseTopos(diagram));
+      const root = matchChildEl(svgTree, "g", { class: "tp-root" });
+      const edge = matchChildEl(root, "g", { class: "tp-edge" });
+      const label = matchChildEl(edge, "text", { class: "tpc-label", $text: rows[0].trim() });
+      const { x, y, "text-anchor": anchor, "dominant-baseline": baseline } = attrs(label);
+      return { x, y, anchor, baseline };
+    });
+    assertEquals(placements[0], placements[1]);
+    assertAlmostEquals(Math.abs(Number(placements[2].x) - Number(placements[0].x)), 6);
+    assertEquals(placements[2].y, placements[0].y);
+    assertEquals(placements[2].anchor, placements[0].anchor);
+    assertEquals(placements[2].baseline, placements[0].baseline);
+    assertAlmostEquals(Math.abs(Number(placements[3].x) - Number(placements[2].x)), 6);
+    assertEquals(placements[3].y, placements[0].y);
+    assertEquals(placements[3].anchor, placements[0].anchor);
+    assertEquals(placements[3].baseline, placements[0].baseline);
+    assertEquals(placements[4].y, placements[0].y);
+    assertEquals(placements[4].baseline, placements[0].baseline);
+    assertEquals(placements[4].anchor, "middle");
+  }
+});
+
+test("svg: vertical placement preserves an authored side label", () => {
+  const input = `\
+╷
+│ Right
+│
+▼
+
+:legend
+Right: middle=75%
+`;
+  const svgTree = buildSvgTree(parseTopos(input));
+  const root = matchChildEl(svgTree, "g", { class: "tp-root" });
+  const edge = matchChildEl(root, "g", { class: "tp-edge" });
+  const label = matchChildEl(edge, "text", { class: "tpc-label", $text: "Right" });
+  assertEquals(attrs(label)["text-anchor"], "start");
+  assertAlmostEquals(Number(attrs(label).x), CHAR_WIDTH / 2 + INSET_PX);
 });
 
 test("svg: explicit legend edge label coordinates override both axes", () => {

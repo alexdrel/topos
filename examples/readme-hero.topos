@@ -16,7 +16,7 @@
      │            │
      │            │
      │            │
-     Embed        ╰─Export─╮
+     │Embed       ╰─Export─╮
      │                     │            ╭──────────────────────────────────────╮
      │                     │            │  LLM Comprehension & Version Control │
 ╭────┴─Markdown─╮      ╭───●───╮        │ ╭──────────╮  ╭───────────── diff ─╮ │

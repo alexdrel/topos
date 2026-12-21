@@ -363,6 +363,27 @@ UH relay
   ]);
 });
 
+test("arrowMouse: vertical arrows own labels on either side with up to two spaces", () => {
+  const diagram = `\
+    ╷           ╷       ╷          ╷
+Left│     West  │       │East      │ Right
+    ▼           ▼       ▼          ▼`;
+  const lines = traceMap(diagram).traces.filter((trace) => trace.type === "line");
+  assertEquals(lines.map((line) => line.rawLabels?.[0]?.text), ["Left", "West", "East", "Right"]);
+  assertEquals(lines.map((line) => line.w), [1, 1, 1, 1]);
+  assertEquals(lines.every((line) => line.rawLabels?.[0]?.parent === line), true);
+});
+
+test("arrowMouse: the first matching vertical arrow owns the label", () => {
+  const diagram = `\
+╷     ╷
+│ SQL │
+▼     ▼`;
+  const map = traceMap(diagram);
+  const lines = map.traces.filter((trace) => trace.type === "line");
+  assertEquals(lines.map((line) => line.rawLabels?.[0]?.text), ["SQL", undefined]);
+});
+
 test("arrowMouse: ambiguous ASCII bars do not join across a blank row", () => {
   const lines = traceMap(`\
 |a|

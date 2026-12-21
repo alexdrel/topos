@@ -1,5 +1,5 @@
 // arrow-mouse.ts
-import { Dir, Direction, DIRS, Loc, moveCursor, naturalOrder, opposite, turnLeft, turnRight } from "../geo.ts";
+import { Dir, Direction, DIRS, isVertical, Loc, moveCursor, naturalOrder, opposite, turnLeft, turnRight } from "../geo.ts";
 import { TextGrid } from "./text-grid.ts";
 import { BlackBox } from "./recorder.ts";
 import { Trait } from "../grammar.ts";
@@ -316,11 +316,7 @@ export function traceArrow(origin: Loc, grid: TextGrid, recorder: BlackBox | und
 
   for (let i = 0; i < path.length; i++) {
     const cur = path[i];
-    const isTerminus = i === 0 || i === path.length - 1;
-    if (!isTerminus) {
-      const isVertical = path[i - 1].x === cur.x && cur.x === path[i + 1].x;
-      if (isVertical && !(grid.spec(cur).trait & Trait.Wire)) continue;
-    }
+    if (isVertical(path, i) && !(grid.spec(cur).trait & Trait.Wire)) continue;
     grid.claim(cur, Dir.Text);
   }
 

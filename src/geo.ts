@@ -140,6 +140,10 @@ export function* boxWalk(rect: Rect): Generator<Loc & { mask: number }> {
   }
 }
 
+export function isVertical(path: readonly Point[], ndx: number): boolean {
+  return ndx > 0 && ndx < path.length - 1 && path[ndx - 1].x === path[ndx].x && path[ndx].x === path[ndx + 1].x;
+}
+
 export function simplifyPath(path: Loc[]): Loc[] {
   if (path.length <= 1) return path;
 
