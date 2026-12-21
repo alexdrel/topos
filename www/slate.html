@@ -137,6 +137,19 @@
       overflow: hidden;
     }
 
+    #hold-preview {
+      position: absolute;
+      inset: 0;
+      z-index: 10001;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    #hold-preview > svg {
+      position: absolute;
+      pointer-events: none;
+    }
+
     .source-panel {
       width: 480px;
       flex-shrink: 0;
@@ -174,6 +187,7 @@
       <div class="workspace">
         <div class="editor-panel">
           <div id="editor-mount" class="slate-surface"></div>
+          <div id="hold-preview" hidden aria-hidden="true"></div>
         </div>
         <div class="source-panel">
           <textarea id="source-out" spellcheck="false"></textarea>

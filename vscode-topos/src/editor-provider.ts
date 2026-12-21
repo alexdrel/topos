@@ -3,7 +3,9 @@ import { SLATE_CONTEXT_COMMANDS, type SlateContextCommand } from "../../src-edit
 import type { AppearanceConfig, HostToWebviewMessage, SlateSessionState, WebviewToHostMessage } from "./webview/messages.ts";
 import { trackStatusBar, updateStatusBar } from "./status-bar.ts";
 import editorTemplate from "./editor.html?raw";
-import { notifyToposDocumentActivated } from "./source.ts";
+import { hasExtractedSource } from "./actions.ts";
+import { renderToposDocument } from "./render.ts";
+import { findToposDocument, notifyToposDocumentActivated } from "./source.ts";
 import { clamp, sameUri } from "./util.ts";
 
 const VIEW_TYPE = "topos.editor";
@@ -72,6 +74,9 @@ export class ToposEditorProvider implements vscode.CustomTextEditorProvider {
 
   private updateContext = (): void => {
     void vscode.commands.executeCommand("setContext", "toposEditor", [...this.panels].some((panel) => panel.active));
+    const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
+    const document = input instanceof vscode.TabInputCustom && input.viewType === VIEW_TYPE ? findToposDocument(input.uri) : undefined;
+    void vscode.commands.executeCommand("setContext", "toposCanApplyToSource", document !== undefined && hasExtractedSource(document));
   };
 
   private contextCommand(command: SlateContextCommand): void {
@@ -143,6 +148,11 @@ export class ToposEditorProvider implements vscode.CustomTextEditorProvider {
         case "change":
           updateDocument(message.text);
           break;
+        case "renderHoldPreview": {
+          const result = renderToposDocument(message.text);
+          if (result.ok) void postMessage({ type: "holdPreview", request: message.request, svg: result.svg });
+          break;
+        }
         case "copy":
           vscode.env.clipboard.writeText(message.text);
           break;

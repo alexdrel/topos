@@ -163,9 +163,9 @@ export function serialize(node: XmlEl, indent = 0): string {
 }
 
 /**
- * Serialize a JsonML element as a full XML document with declaration.
+ * Serialize a JsonML element as a newline-terminated XML document.
  */
 export function serializeXml(node: XmlEl, declaration = true): string {
-  const xml = serialize(node, 0);
+  const xml = serialize(node, 0) + "\n";
   return declaration ? '<?xml version="1.0" encoding="UTF-8"?>\n' + xml : xml;
 }

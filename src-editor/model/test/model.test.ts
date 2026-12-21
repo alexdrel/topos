@@ -11,6 +11,131 @@ function createModel(source: string): EditorModel {
   return new EditorModel(new ToposDocument(source));
 }
 
+test("trace model: mixed selections align to the outer edge and match eligible widths", () => {
+  const model = createModel(`\
+┌───────┐
+│       │
+└───────┘
+
+             [ A ]
+
+  Note`);
+  const box = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+  const inline = findTrace(model.traceMap, { type: "inline", x: 13, y: 4 });
+  const note = findTrace(model.traceMap, { type: "text", x: 2, y: 6 });
+  model.setSelection([box, inline, note]);
+  assertEquals(model.alignSelection("right"), true);
+  assertEquals([box.x, inline.x, note.x], [9, 13, 14]);
+  assertEquals(model.matchSelectionSize("w"), true);
+  assertEquals([box.w, inline.w, note.w], [9, 9, 4]);
+  assertEquals([box.x, inline.x, note.x], [9, 13, 14]);
+  assertEquals(model.matchSelectionSize("h"), false);
+});
+
+test("trace model: inward alignment moves whole items to the inner edges", () => {
+  for (const edge of ["left", "right"] as const) {
+    const model = createModel(`\
+┌───┐
+│   │
+└───┘
+
+        [ A ]`);
+    const box = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+    const inline = findTrace(model.traceMap, { type: "inline", x: 8, y: 4 });
+    model.setSelection([box, inline]);
+    assertEquals(model.alignSelection(edge, true), true);
+    assertEquals([box.x, inline.x], edge === "left" ? [8, 8] : [0, 0]);
+    assertEquals([box.w, inline.w], [5, 5]);
+  }
+});
+
+test("trace model: center moves selected text inside a stationary box", () => {
+  const model = createModel(`\
+┌───────────┐
+│ Hi        │
+│           │
+│           │
+└───────────┘`);
+  const box = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+  const note = findTrace(model.traceMap, { type: "text", x: 2, y: 1 });
+  model.setSelection([box, note]);
+  assertEquals(model.alignSelection("center"), true);
+  assertEquals(model.alignSelection("middle"), true);
+  assertEquals([box.x, box.y, note.x, note.y], [0, 0, 6, 2]);
+});
+
+test("trace model: extend the left and right edges of one box using separate references", () => {
+  const model = createModel(`\
+┌────┐     ┌────┐
+│    │     │    │
+└────┘     └────┘
+
+   ┌───────┐
+   │       │
+   └───────┘`);
+  const left = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+  const right = findTrace(model.traceMap, { type: "box", x: 11, y: 0 });
+  const target = findTrace(model.traceMap, { type: "box", x: 3, y: 4 });
+  model.setSelection([left, target]);
+  assertEquals(model.resizeSelectionEdge("left", "extend"), true);
+  assertEquals([target.x, target.w], [0, 12]);
+  model.setSelection([right, target]);
+  assertEquals(model.resizeSelectionEdge("right", "extend"), true);
+  assertEquals([target.x, target.w], [0, 17]);
+  assertEquals([left.x, left.w, right.x, right.w], [0, 6, 11, 6]);
+});
+
+test("trace model: trim edges inward to the reference without moving the opposite edge", () => {
+  const model = createModel(`\
+┌──────────┐
+│          │
+└──────────┘
+
+   [ A  ]`);
+  const box = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+  const inline = findTrace(model.traceMap, { type: "inline", x: 3, y: 4 });
+  model.setSelection([box, inline]);
+  assertEquals(model.resizeSelectionEdge("left", "trim"), true);
+  assertEquals([box.x, box.w], [3, 9]);
+  assertEquals(model.resizeSelectionEdge("right", "trim"), true);
+  assertEquals([box.x, box.w], [3, 6]);
+  assertEquals([inline.x, inline.w], [3, 6]);
+});
+
+test("trace model: vertical edge resizing extends up and trims bottom independently", () => {
+  const model = createModel(`\
+┌───┐
+│   │
+└───┘     ┌───┐
+          │   │
+          │   │
+          └───┘`);
+  const reference = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+  const target = findTrace(model.traceMap, { type: "box", x: 10, y: 2 });
+  model.setSelection([reference, target]);
+  assertEquals(model.resizeSelectionEdge("top", "extend"), true);
+  assertEquals([target.y, target.h], [0, 6]);
+  assertEquals(model.resizeSelectionEdge("bottom", "trim"), true);
+  assertEquals([target.y, target.h], [0, 3]);
+  assertEquals([reference.y, reference.h], [0, 3]);
+});
+
+test("trace model: match height grows boxes from the top edge", () => {
+  const model = createModel(`\
+┌───┐
+│   │
+└───┘     ┌───┐
+          │   │
+          │   │
+          └───┘`);
+  const short = findTrace(model.traceMap, { type: "box", x: 0, y: 0 });
+  const tall = findTrace(model.traceMap, { type: "box", x: 10, y: 2 });
+  model.setSelection([short, tall]);
+  assertEquals(model.matchSelectionSize("h"), true);
+  assertEquals([short.h, tall.h], [4, 4]);
+  assertEquals([short.y, tall.y], [0, 2]);
+});
+
 test("trace model: commit reconciles labels", () => {
   const model = createModel(`\
 ┌─Top─┐

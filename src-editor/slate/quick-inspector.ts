@@ -9,9 +9,20 @@ import { PenStyle } from "../../src/style.ts";
 import { clsx } from "../../src/clsx.ts";
 import { positionPopup } from "./popup.ts";
 import { OPEN_TERMINUS_GLYPH } from "../model/mutate.ts";
+import { alignableTraces, alignedPosition, alignmentFrame, resizableTraces, type SelectionAlignment, type SelectionEdge } from "../model/selection.ts";
 
-export function hasQuickInspectorContent(selection: TraceBox[]): boolean {
-  return selection.some((trace) => trace.style !== undefined || trace.type === "hub" || trace.type === "terminus");
+function axisExtents(traces: TraceBox[], dimension: "w" | "h") {
+  const axis = dimension === "w" ? "x" : "y";
+  let firstStart = Infinity, lastStart = -Infinity, firstEnd = Infinity, lastEnd = -Infinity;
+  for (const trace of traces) {
+    const start = trace[axis];
+    const end = start + trace[dimension];
+    firstStart = Math.min(firstStart, start);
+    lastStart = Math.max(lastStart, start);
+    firstEnd = Math.min(firstEnd, end);
+    lastEnd = Math.max(lastEnd, end);
+  }
+  return { overlap: firstEnd - lastStart, sameStart: firstStart === lastStart, sameEnd: firstEnd === lastEnd };
 }
 
 export function hasQuickInspectorContinuity(previous: TraceBox[], next: TraceBox[]): boolean {
@@ -102,23 +113,90 @@ export function buildQuickInspectorNode(selection: TraceBox[]): XmlEl {
     groups.push(htmlEl("div", { class: "qi-group" }, ...buttons));
   }
 
+  const alignable = alignableTraces(selection);
+  let canArrange = false;
   const content = styleable.length > 0
     ? [htmlEl("div", { class: "slate-quick-title" }, "Style"), htmlEl("div", { class: "slate-quick-controls" }, ...groups)]
     : groups;
-  return htmlEl("div", { class: clsx("quick-inspector", styleable.length > 0 && "slate-style-inspector") }, ...content);
+  if (alignable.length > 1) {
+    const { bounds, items } = alignmentFrame(alignable);
+    const button = (
+      action: "align" | "align-inward" | "size" | "extend" | "trim",
+      value: SelectionAlignment | "w" | "h",
+      title: string,
+      symbol: string,
+      active: boolean,
+    ) => htmlEl("button", { type: "button", class: clsx("qi-btn", active && "active"), title, "data-action": action, "data-value": value }, symbol);
+    const group = (...buttons: XmlEl[]) => htmlEl("div", { class: "slate-arrange-buttons" }, ...buttons);
+    const grid = (
+      start: "left" | "top",
+      center: "center" | "middle",
+      end: "right" | "bottom",
+      [towardStart, towardEnd, extendStart, extendEnd, centerGlyph, sizeGlyph]: readonly string[],
+    ) => {
+      const dimension = start === "left" ? "w" : "h";
+      const axis = dimension === "w" ? "x" : "y";
+      const resizable = resizableTraces(selection, dimension);
+      const canResize = resizable.length > 1;
+      const sameSize = resizable.every((trace) => trace[dimension] === resizable[0][dimension]);
+      const sizeButton = button("size", dimension, dimension === "w" ? "Same width" : "Same height", sizeGlyph, sameSize);
+      if (axisExtents(alignable, dimension).overlap <= 0) {
+        return canResize ? htmlEl("div", { class: "slate-arrange-grid slate-arrange-size-only" }, sizeButton) : undefined;
+      }
+      const { overlap, sameStart, sameEnd } = axisExtents(resizable, dimension);
+      const canTrim = overlap >= 2;
+      const aligned = (alignment: SelectionAlignment) => items.every((trace) => trace[axis] === alignedPosition(bounds, trace, alignment));
+      const startAligned = aligned(start);
+      const endAligned = aligned(end);
+      return htmlEl(
+        "div",
+        { class: "slate-arrange-grid" },
+        htmlEl("span", { class: "slate-arrange-heading" }, start === "left" ? "Left" : "Top"),
+        htmlEl("span", { class: "slate-arrange-heading" }, "Center"),
+        htmlEl("span", { class: "slate-arrange-heading" }, end === "right" ? "Right" : "Bottom"),
+        group(
+          button("align", start, `Move to align ${start} edges outward`, towardStart, startAligned),
+          button("align-inward", start, `Move to align ${start} edges inward`, towardEnd, startAligned),
+        ),
+        group(button("align", center, dimension === "w" ? "Center horizontally" : "Center vertically", centerGlyph, aligned(center))),
+        group(
+          button("align-inward", end, `Move to align ${end} edges inward`, towardStart, endAligned),
+          button("align", end, `Move to align ${end} edges outward`, towardEnd, endAligned),
+        ),
+        ...(canResize
+          ? [
+            group(
+              button("extend", start, `Extend ${start} edge`, extendStart, sameStart),
+              ...(canTrim ? [button("trim", start, `Trim ${start} edge`, extendEnd, sameStart)] : []),
+            ),
+            group(sizeButton),
+            group(
+              ...(canTrim ? [button("trim", end, `Trim ${end} edge`, extendStart, sameEnd)] : []),
+              button("extend", end, `Extend ${end} edge`, extendEnd, sameEnd),
+            ),
+          ]
+          : []),
+      );
+    };
+    const horizontal = grid("left", "center", "right", ["←", "→", "⇤", "⇥", "↔", "⇄"]);
+    const vertical = grid("top", "middle", "bottom", ["↑", "↓", "⤒", "⤓", "↕", "⇅"]);
+    canArrange = horizontal !== undefined || vertical !== undefined;
+    if (horizontal) content.push(horizontal);
+    if (vertical) content.push(vertical);
+  }
+  return htmlEl("div", { class: clsx("quick-inspector", (styleable.length > 0 || canArrange) && "slate-selection-inspector") }, ...content);
 }
 
 export class QuickInspector {
-  private node: XmlEl;
   private domEl: HTMLElement;
 
   constructor(
     private editor: Slate,
     public selection: TraceBox[],
     public pos: Loc,
+    node: XmlEl,
   ) {
-    this.node = buildQuickInspectorNode(selection);
-    this.domEl = mount(this.node) as HTMLElement;
+    this.domEl = mount(node) as HTMLElement;
 
     this.positionInspector(pos);
 
@@ -163,6 +241,14 @@ export class QuickInspector {
           this.editor.model.applyTerminusGlyph(glyph!);
         } else if (action === "style" && prop && value) {
           this.editor.model.applyStyle({ [prop as keyof PenStyle]: value });
+        } else if (action === "align" && value) {
+          this.editor.model.alignSelection(value as SelectionAlignment);
+        } else if (action === "align-inward" && value) {
+          this.editor.model.alignSelection(value as SelectionEdge, true);
+        } else if (action === "size" && (value === "w" || value === "h")) {
+          this.editor.model.matchSelectionSize(value);
+        } else if ((action === "extend" || action === "trim") && value) {
+          this.editor.model.resizeSelectionEdge(value as SelectionEdge, action);
         }
         this.editor.focus();
       });

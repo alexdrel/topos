@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 
-import { activeSnapshotText, editSource, openTextInSlate, viewSource } from "./actions.ts";
+import { activeSnapshotText, applyToSource, editSource, openTextInSlate, viewSource } from "./actions.ts";
 import { cliLauncherPath } from "./cli-launcher.ts";
 import { exportDiagram } from "./export.ts";
 import { ToposPreview } from "./preview.ts";
@@ -47,6 +47,10 @@ export function registerToposCommands(
         const text = activeSnapshotText();
         return text === undefined ? editSource(getCurrentSource()) : openTextInSlate(text);
       },
+    ),
+    vscode.commands.registerCommand(
+      "topos.applyToSource",
+      () => applyToSource(),
     ),
     vscode.commands.registerCommand(
       "topos.view",

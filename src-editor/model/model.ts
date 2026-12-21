@@ -1,11 +1,11 @@
 import { isAttachment, isBordered, supportsLabel, type TraceBox, type TraceMap } from "../../src/trace/types.ts";
 import { DEFAULT_PEN, PenStyle } from "../../src/style.ts";
 import { reconcileLabels } from "./mutate.ts";
-import { normalizeTraceSelection } from "./selection.ts";
+import { ALIGNMENT, alignmentMoves, normalizeTraceSelection, resizableTraces, type SelectionAlignment, type SelectionEdge } from "./selection.ts";
 import * as mut from "./mutate.ts";
 import { type ProjectionResult, projectTracesToGrid } from "../../src/ink/ink.ts";
 import { traceMap } from "../../src/trace/trace-map.ts";
-import { boundingRect, type Loc } from "../../src/geo.ts";
+import { boundingRect, type Loc, type ResizeOffsets } from "../../src/geo.ts";
 import { DEFAULT_STACK } from "../../src/stacked-box.ts";
 import { type TextLines, ToposDocument } from "./document.ts";
 
@@ -256,6 +256,50 @@ export class EditorModel {
       let changed = mut.resizeBoxTraces(model.traceMap, boxes, { right: dw, bottom: dh });
       for (const trace of model.selection) {
         if (trace.type === "inline") changed = mut.resizeInlineTrace(model.traceMap, trace, { right: dw }) || changed;
+      }
+      return changed;
+    });
+  }
+
+  alignSelection(alignment: SelectionAlignment, inward = false): boolean {
+    const moves = alignmentMoves(this.selection, alignment, inward);
+    if (!moves.length) return false;
+    return this.command((model) => {
+      for (const { trace, dx, dy } of moves) mut.moveTraces(model.traceMap, [trace], dx, dy);
+    });
+  }
+
+  matchSelectionSize(dimension: "w" | "h"): boolean {
+    const traces = resizableTraces(this.selection, dimension);
+    if (traces.length < 2) return false;
+    const size = Math.max(...traces.map((trace) => trace[dimension]));
+    return this.resizeTraces(traces, (trace) => {
+      const growth = size - trace[dimension];
+      if (growth) return dimension === "w" ? { right: growth } : { bottom: growth };
+    });
+  }
+
+  resizeSelectionEdge(edge: SelectionEdge, mode: "extend" | "trim"): boolean {
+    const [axis, dimension, anchor] = ALIGNMENT[edge];
+    const traces = resizableTraces(this.selection, dimension);
+    if (traces.length < 2) return false;
+    const coordinate = (trace: TraceBox) => trace[axis] + trace[dimension] * anchor;
+    const useMin = mode === "extend" ? anchor === 0 : anchor === 1;
+    const target = (useMin ? Math.min : Math.max)(...traces.map(coordinate));
+    return this.resizeTraces(traces, (trace) => {
+      const delta = target - coordinate(trace);
+      if (delta) return { [edge]: delta };
+    });
+  }
+
+  private resizeTraces(traces: TraceBox[], offsets: (trace: TraceBox) => ResizeOffsets | undefined): boolean {
+    return this.command((model) => {
+      let changed = false;
+      for (const trace of traces) {
+        const delta = offsets(trace);
+        if (!delta) continue;
+        const resized = trace.type === "inline" ? mut.resizeInlineTrace(model.traceMap, trace, delta) : mut.resizeBoxTrace(model.traceMap, trace, delta);
+        changed ||= resized;
       }
       return changed;
     });

@@ -299,7 +299,9 @@ Click an element to select it, and Shift-click to add or remove more. Dragging e
 
 Dragging is best for broad movement; arrow keys nudge the selection one cell at a time. With Shift, the arrow keys resize selected boxes instead. Boxes also have resize handles, while line points and endpoints can be dragged to reshape a route directly.
 
-With geometry selected, Space opens the contextual **Style** inspector. It changes line family, weight, and corners, or offers suitable glyphs for selected hubs and line endpoints. Shift-Space opens the full **Glyph** palette: choose a text control, wire character, arrowhead, or hub and place it anywhere on the map.
+With geometry selected, Space opens the selection inspector. Its **Style** controls change line family, weight, and corners, or offer suitable glyphs for selected hubs and line endpoints. Shift-Space opens the full **Glyph** palette: choose a text control, wire character, arrowhead, or hub and place it anywhere on the map.
+
+Select two or more boxes, inline shapes, or text items and press Space to show the alignment controls. The plain arrows move whole items inward or outward to align their edges. A selected box containing the other selected items stays in place while those items align inside it. **Extend** and **Trim** move a single side to match the other selected shapes. Boxes can resize on both axes, while inlines resize horizontally. When the selected items share no column or row, only the size control for that axis is available. **Same width** grows selected shapes to the widest one, and **Same height** grows selected boxes to the tallest.
 
 Occasional reshape shortcuts cover useful constructions without adding tools: Alt/Option-B draws a box around the selection, while Alt/Option-I switches a note and inline node. Shift with I cycles the inline bracket shape.
 
@@ -308,6 +310,8 @@ When the surrounding layout needs to move, a space warp is quicker than selectin
 Duplication can place a selection below it, to its right, or in any chosen arrow-key direction. If you adjust the first duplicate and repeat the same direction, Topos reuses the new spacing. This quickly builds an evenly arranged row or column without measuring it first.
 
 Zoom and the optional alignment grid help when the map grows dense. The `?` controls sheet keeps the exact gestures and shortcuts close at hand.
+
+To check the rendered diagram without leaving the Diagram Editor, hold Enter with nothing selected or hold the middle mouse button on the idle canvas. The preview opens at roughly the current zoom and position. Drag with the middle button held to pan, or scroll the mouse wheel to zoom at the pointer. Release to return to editing.
 
 Topos geometry remains ordinary text wherever it goes. A selection copied from the Diagram Editor is not an image or a private drawing format: paste it into a text file, Markdown document, issue, or message and it remains readable. The reverse works too. Paste ASCII or Unicode diagram text from any source into the Diagram Editor and it becomes editable geometry where you place it, without redrawing. Pasting a complete Topos document brings its map and any new Legend rules with it.
 
@@ -538,7 +542,7 @@ The Topos extension teaches VS Code's standard Markdown preview to render a fenc
 ```
 ````
 
-The source remains ordinary editable text in the Markdown document, while the preview shows the finished diagram next to the surrounding explanation. With the cursor inside a fence, Topos commands use the complete fence as the diagram boundary. **Open in Diagram Editor** creates an editable untitled snapshot; copying it back into the fence updates the document explicitly.
+The source remains ordinary editable text in the Markdown document, while the preview shows the finished diagram next to the surrounding explanation. With the cursor inside a fence, Topos commands use the complete fence as the diagram boundary. **Open in Diagram Editor** creates an editable untitled snapshot. Choose **Apply to Source** (Cmd/Ctrl-Shift-S) to replace the fence body or the original plain-text selection in one edit. Use the usual Save command in the source document to write it to disk.
 
 Markdown can also render a local `.topos` file through ordinary image syntax, without maintaining a separate exported asset:
 
@@ -556,16 +560,20 @@ The default path asks only for the output. **Customize…** is available when th
 
 ### Render from the Command Line
 
-The VS Code extension makes `topos` available in new integrated terminals, so the same renderer can be used in scripts and build tools without installing a separate runtime. With a file argument, the default output is an SVG in the current directory, named after the input:
+The VS Code extension makes `topos` available in new integrated terminals, so the same renderer can be used in scripts and build tools without installing a separate runtime. By default, the CLI writes an SVG beside the input file. Use `-o` with an existing directory to keep the derived filename there, or supply the full output filename.
 
 ```sh
-topos diagram.topos
-topos diagram.topos -o diagram.svg
-topos diagram.topos -
+topos diagrams/flow.topos
+topos diagrams/flow.topos -o .
+topos diagrams/flow.topos -o preview.svg
+topos diagrams/*.topos -o .
+topos diagrams/flow.topos -
 topos --help
 ```
 
-A file followed by `-` writes SVG to standard output, while `topos -` reads Topos source from standard input. Either side can therefore participate in a pipeline.
+In shells that expand wildcards, pass a pattern like `diagrams/*.topos` to render each matching file. With multiple inputs, omit `-o` to write beside each input or give an existing output directory.
+
+A file followed by `-` writes SVG to standard output, while `topos -` reads Topos source from standard input. Standard input, standard output, and `--inspect` work with one input at a time.
 
 ### Control a Particular Render
 

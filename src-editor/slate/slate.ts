@@ -5,7 +5,7 @@ import * as interact from "./interact.ts";
 import type { TraceBox } from "../../src/trace/types.ts";
 import type { Loc } from "../../src/geo.ts";
 import * as selection from "../model/selection.ts";
-import { hasQuickInspectorContent, hasQuickInspectorContinuity, QuickInspector } from "./quick-inspector.ts";
+import { buildQuickInspectorNode, hasQuickInspectorContinuity, QuickInspector } from "./quick-inspector.ts";
 import { SlateSurface } from "./surface.ts";
 import { SlateInput } from "./input.ts";
 import { GlyphPalette } from "./glyph-palette.ts";
@@ -148,6 +148,11 @@ export class Slate implements interact.InteractionHost {
     return this.inlineEditing;
   }
 
+  public get isCanvasIdle(): boolean {
+    return !this.inlineEditing && !this.input.controller.current() && !this.quickInspector &&
+      !this.glyphPalette && !this.createMenu && !this.replay && !this.surface.cheatsheetOpen;
+  }
+
   public get selectionContext(): draw.SelectionContext {
     return {
       element: this.gridEl,
@@ -216,12 +221,8 @@ export class Slate implements interact.InteractionHost {
 
     if (this.quickInspector) {
       const selection = this.model.selection;
-      if (hasQuickInspectorContent(selection)) {
-        const pos = hasQuickInspectorContinuity(this.quickInspector.selection, selection) ? this.quickInspector.pos : undefined;
-        this.showQuickInspector(pos);
-      } else {
-        this.hideQuickInspector();
-      }
+      const pos = hasQuickInspectorContinuity(this.quickInspector.selection, selection) ? this.quickInspector.pos : undefined;
+      this.showQuickInspector(pos);
     }
 
     const interacting = interaction !== null && this.input.controller.hasMoved();
@@ -248,10 +249,11 @@ export class Slate implements interact.InteractionHost {
 
     this.closePopups();
 
-    if (!hasQuickInspectorContent(selection)) return;
+    const node = buildQuickInspectorNode(selection);
+    if (node.length === 2) return;
     const targetPos = pos ?? this.input.controller.pointerCoords() ?? this.selectionCenter(selection);
 
-    this.quickInspector = new QuickInspector(this, [...selection], targetPos);
+    this.quickInspector = new QuickInspector(this, [...selection], targetPos, node);
   }
 
   private selectionCenter(selection: TraceBox[]): Loc {

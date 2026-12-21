@@ -273,11 +273,16 @@ textarea[data-part="label-editor"] {
     }
   }
 
-  &.slate-style-inspector {
+  &.slate-selection-inspector {
     display: block;
+    padding-block: 8px;
+
+    .qi-btn {
+      height: 1.85em;
+    }
 
     .slate-quick-title {
-      padding: 0 2px 4px;
+      padding: 0 2px 5px;
       border-bottom: 1px solid var(--slate-ui-border);
       font-size: 0.72em;
       opacity: 0.7;
@@ -286,7 +291,7 @@ textarea[data-part="label-editor"] {
     .slate-quick-controls {
       display: flex;
       gap: 0;
-      padding-top: 4px;
+      padding-top: 7px;
 
       .qi-group {
         padding-right: 6px;
@@ -301,6 +306,38 @@ textarea[data-part="label-editor"] {
         }
       }
     }
+
+    .slate-arrange-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      gap: 4px 8px;
+      padding: 6px 2px 0;
+    }
+
+    .slate-arrange-size-only {
+      display: flex;
+      justify-content: center;
+    }
+
+    .slate-quick-controls + .slate-arrange-grid,
+    .slate-arrange-grid + .slate-arrange-grid {
+      margin-top: 6px;
+      border-top: 1px solid var(--slate-ui-border);
+    }
+
+    .slate-arrange-heading {
+      font-size: 0.72em;
+      color: var(--slate-ui-muted-fg);
+      text-align: center;
+    }
+
+    .slate-arrange-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+    }
+
   }
 
   &.slate-glyph-palette {

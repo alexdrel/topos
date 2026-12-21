@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-import { readFileSync, writeFileSync } from "node:fs";
-import { basename } from "node:path";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import process from "node:process";
 import { parseArgs } from "node:util";
 import { parseTopos, renderToSVG } from "#topos-core";
@@ -11,16 +11,16 @@ import { inspectAnnotated } from "./inspect.ts";
 const HELP = `Topos ${packageJson.version} — text-native spatial diagrams rendered as SVG.
 
 Usage:
-  topos <input> [parameter=value ...] [options]
+  topos <input>... [parameter=value ...] [options]
   topos <input> - [parameter=value ...]
   topos - [parameter=value ...] [options]
 
 Arguments:
-  input                 Topos source file; use - to read stdin
+  input                 Topos source files; use - alone to read stdin
   parameter=value       Supply a rendering parameter
 
 Options:
-  -o, --output <path>   SVG output file
+  -o, --output <path>   SVG output file or existing directory
   -l, --light           Shortcut for theme=light
   -d, --dark            Shortcut for theme=dark
   -t, --transparent     Force transparent output
@@ -31,8 +31,9 @@ Options:
   -v, --version         Show Topos and runtime versions
 
 Defaults:
-  File input writes <input-name>.svg in the current directory.
+  File input writes <input-name>.svg beside the input file.
   Stdin input writes SVG to stdout.
+  Multiple inputs support directory output only.
 
 Inspection can be used to understand the resolved hierarchy and connections
 while writing SVG with -o. It is especially useful for coding agents working
@@ -40,13 +41,15 @@ with .topos source. The inspection JSON format is not stable and may change
 without notice.
 
 Examples:
-  topos diagram.topos
+  topos diagrams/diagram.topos
+  topos diagrams/diagram.topos -o .
+  topos diagrams/*.topos -o .
   topos diagram.topos -
   topos diagram.topos theme=dark width=800 -f
   topos diagram.topos -d -t -o preview.svg`;
 
 interface CliOptions {
-  file: string;
+  files: string[];
   outFile?: string;
   renderOverrides: Record<string, string>;
   override: boolean;
@@ -106,7 +109,7 @@ function parseCliArgs(args: string[]): CliOptions | undefined {
     return undefined;
   }
 
-  let file = "";
+  const files: string[] = [];
   let positionalStdout = false;
   const renderOverrides: Record<string, string> = {};
 
@@ -119,12 +122,12 @@ function parseCliArgs(args: string[]): CliOptions | undefined {
       continue;
     }
 
-    if (!file) file = arg;
-    else if (arg === "-" && file !== "-") positionalStdout = true;
+    if (arg !== "-" || files.length === 0) files.push(arg);
+    else if (files[0] !== "-" && !positionalStdout) positionalStdout = true;
     else fail(`unexpected argument: ${arg}`);
   }
 
-  if (!file) fail("missing input file");
+  if (!files.length) fail("missing input file");
   if (positionalStdout && parsed.values.output !== undefined) {
     fail("output specified both as - and with --output");
   }
@@ -141,7 +144,7 @@ function parseCliArgs(args: string[]): CliOptions | undefined {
   if (parsed.values.transparent) transparent = true;
   else if (parsed.values.opaque) transparent = false;
   return {
-    file,
+    files,
     outFile: positionalStdout ? "-" : parsed.values.output,
     renderOverrides,
     override: parsed.values.override ?? false,
@@ -161,7 +164,13 @@ async function main(): Promise<void> {
   const options = parseCliArgs(process.argv.slice(2));
   if (!options) return;
 
-  const source = options.file === "-" ? await readStdin() : readFileSync(options.file, "utf8");
+  const output = options.outFile;
+  const outputDirectory = output !== undefined && output !== "-" && statSync(output, { throwIfNoEntry: false })?.isDirectory();
+  if (options.files.length > 1) {
+    if (options.files[0] === "-") fail("stdin cannot be combined with other input files");
+    if (options.inspect) fail("--inspect requires a single input");
+    if (output !== undefined && !outputDirectory) fail("multiple input files require an output directory");
+  }
   const requestedTheme = options.renderOverrides.theme;
   if (
     requestedTheme !== undefined && requestedTheme !== "light" &&
@@ -170,34 +179,38 @@ async function main(): Promise<void> {
     fail(`theme must be light or dark, received: ${requestedTheme}`);
   }
 
-  const ast = parseTopos(source);
-  const inspection = options.inspect ? inspectAnnotated(ast) : undefined;
-  const svg = renderToSVG(ast, {
-    parameters: {
-      ...options.renderOverrides,
-      theme: requestedTheme ?? "light",
-    },
-    override: options.override,
-    transparent: options.transparent,
-  });
+  for (const file of options.files) {
+    const outFile = resolveOutput(file, output, outputDirectory === true);
+    const source = file === "-" ? await readStdin() : readFileSync(file, "utf8");
+    const ast = parseTopos(source);
+    const inspection = options.inspect ? inspectAnnotated(ast) : undefined;
+    const svg = renderToSVG(ast, {
+      parameters: {
+        ...options.renderOverrides,
+        theme: requestedTheme ?? "light",
+      },
+      override: options.override,
+      transparent: options.transparent,
+    });
 
-  const outFile = options.outFile ??
-    (options.file === "-" ? "-" : defaultOutput(options.file));
-  if (outFile === "-") {
-    process.stdout.write(inspection ?? svg);
-    return;
+    if (outFile === "-") {
+      process.stdout.write(inspection ?? svg);
+      continue;
+    }
+
+    writeFileSync(outFile, svg);
+    console.error(`Rendered ${file === "-" ? "stdin" : file} to ${outFile}`);
+    if (inspection !== undefined) process.stdout.write(inspection);
   }
-
-  writeFileSync(outFile, svg);
-  console.error(
-    `Rendered ${options.file === "-" ? "stdin" : options.file} to ${outFile}`,
-  );
-  if (inspection !== undefined) process.stdout.write(inspection);
 }
 
-function defaultOutput(file: string): string {
+function resolveOutput(file: string, output: string | undefined, outputDirectory: boolean): string {
+  if (output === "-" || (file === "-" && output === undefined)) return "-";
+  if (output !== undefined && !outputDirectory) return output;
+  if (file === "-") fail("output directory requires a named input file; specify an output filename for stdin");
   const name = basename(file);
-  return /\.topos$/i.test(name) ? name.replace(/\.topos$/i, ".svg") : `${name}.svg`;
+  const filename = /\.topos$/i.test(name) ? name.replace(/\.topos$/i, ".svg") : `${name}.svg`;
+  return join(output ?? dirname(file), filename);
 }
 
 try {

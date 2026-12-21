@@ -1,5 +1,5 @@
 import { Dir, type Loc } from "../../src/geo.ts";
-import { GLYPHS, type GlyphSpec, TEXT_CONTROL_GLYPHS, Trait } from "../../src/grammar.ts";
+import { GLYPHS, type GlyphSpec, Trait } from "../../src/grammar.ts";
 import type { PenWeight } from "../../src/style.ts";
 import type { XmlEl } from "../../src/jsonml/jsonml.ts";
 import { htmlEl, mount } from "./dom.ts";
@@ -7,8 +7,7 @@ import { type PopupPosition, positionPopup } from "./popup.ts";
 import type { Slate } from "./slate.ts";
 
 export interface GlyphOption {
-  display: string;
-  value: string;
+  glyph: string;
   title?: string;
 }
 
@@ -19,7 +18,7 @@ export interface GlyphGroup {
 }
 
 function options(entries: [string, GlyphSpec][]): GlyphOption[] {
-  return entries.map(([char]) => ({ display: char, value: char }));
+  return entries.map(([glyph]) => ({ glyph }));
 }
 
 function getGlyphGroups(): GlyphGroup[] {
@@ -29,24 +28,26 @@ function getGlyphGroups(): GlyphGroup[] {
   const uniform = (weight: PenWeight) => matching(wires, (spec) => spec.uniWeight === weight);
   const mixed = (weight: PenWeight) => matching(wires, (spec) => !spec.uniWeight && Object.values(spec.weight ?? {}).includes(weight));
   const arrows = (mask: Dir) => matching(entries, (spec) => (spec.trait & Trait.Arrow) !== 0 && spec.mask === mask);
-  const textControlTitles: Record<(typeof TEXT_CONTROL_GLYPHS)[number], string> = {
-    "⏎": "Line break",
-    "↵": "Line break",
-    "¶": "Paragraph",
-    "␠": "Em space",
-    "⍽": "Non-breaking space",
-  };
   const groups: GlyphGroup[] = [
     {
       name: "Text",
       icon: "¶",
       options: [
-        { display: "␣", value: " ", title: "Space" },
-        ...TEXT_CONTROL_GLYPHS.map((glyph) => ({ display: glyph, value: glyph, title: textControlTitles[glyph] })),
-        { display: "•", value: "•", title: "Bullet" },
-        { display: "✓", value: "✓", title: "Check" },
-        { display: "✗", value: "✗", title: "Cross" },
-        { display: "…", value: "…", title: "Ellipsis" },
+        { glyph: "⏎", title: "Line break" },
+        { glyph: "↵", title: "Line break" },
+        { glyph: "¶", title: "Paragraph" },
+        { glyph: "␠", title: "Em space" },
+        { glyph: "⍽", title: "Non-breaking space" },
+        { glyph: "•", title: "Bullet" },
+        { glyph: "·", title: "Middle dot" },
+        { glyph: "×", title: "Multiplication sign" },
+        { glyph: "÷", title: "Division sign" },
+        { glyph: "±", title: "Plus-minus" },
+        { glyph: "✓", title: "Check" },
+        { glyph: "✗", title: "Cross" },
+        { glyph: "…", title: "Ellipsis" },
+        { glyph: "—", title: "Em dash" },
+        { glyph: "–", title: "En dash" },
       ],
     },
     { name: "Thin", icon: "┌", options: uniform("single") },
@@ -110,7 +111,7 @@ export class GlyphPalette {
       button.classList.toggle("active", GlyphPalette.groups[index] === group);
     });
     this.glyphs.replaceChildren(
-      ...group.options.map((option) => mount(this.button(option.display, option.title ?? `Insert ${option.display}`, { "data-glyph": option.value }))),
+      ...group.options.map(({ glyph, title }) => mount(this.button(glyph, title ?? `Insert ${glyph}`, { "data-glyph": glyph }))),
     );
   }
 

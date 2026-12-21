@@ -76,9 +76,23 @@
       pointer-events: none;
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vscode-focusBorder) 25%, transparent);
     }
+
+    #hold-preview {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      overflow: hidden;
+      background: var(--vscode-editor-background);
+    }
+
+    #hold-preview > svg {
+      position: absolute;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <div id="editor-mount" class="slate-surface"></div>
+  <div id="hold-preview" hidden aria-hidden="true"></div>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "name": "topos-workspace",
-  "version": "0.5.6",
+  "version": "0.6.0",
   "description": "Development workspace for Topos, a plain-text ASCII diagram engine, visual editor, CLI, and VS Code extension.",
   "private": true,
   "type": "module",

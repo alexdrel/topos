@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -22,6 +22,7 @@ test("CLI: explicit stdin writes clean SVG to stdout", async () => {
 
   assertEquals(result.code, 0);
   assertStringIncludes(result.stdout, "<?xml");
+  assertEquals(result.stdout.endsWith("</svg>\n"), true);
   assertEquals(result.stderr, "");
 });
 
@@ -41,23 +42,28 @@ test("CLI: trailing dash writes file input to stdout", async () => {
   }
 });
 
-test("CLI: file input derives output in the current directory", async () => {
+test("CLI: default output is beside the input and -o accepts directories", async () => {
   const directory = await mkdtemp(join(tmpdir(), "topos-test-"));
-  const input = `${directory}/source.topos`;
-  await writeFile(input, "[ file ]");
-
   try {
-    const result = await runCli([input], { cwd: directory });
+    await mkdir(join(directory, "diagrams"));
+    await mkdir(join(directory, "images"));
+    const input = join("diagrams", "source.topos");
+    await writeFile(join(directory, input), "[ file ]");
 
-    assertEquals(result.code, 0);
-    assertStringIncludes(result.stderr, "Rendered");
-    assertStringIncludes(
-      await readFile(`${directory}/source.svg`, "utf8"),
-      "<svg",
-    );
+    for (const [args, output] of [[[], "diagrams"], [["-o", "."], "."], [["-o", "images"], "images"]] as const) {
+      const result = await runCli([input, ...args], { cwd: directory });
+      assertEquals(result.code, 0, result.stderr);
+      assertStringIncludes(await readFile(join(directory, output, "source.svg"), "utf8"), "<svg");
+    }
   } finally {
     await rm(directory, { recursive: true });
   }
+});
+
+test("CLI: stdin requires an output filename when writing to disk", async () => {
+  const result = await runCli(["-", "-o", "."], { stdin: "[ stdin ]" });
+  assertEquals(result.code, 1);
+  assertStringIncludes(result.stderr, "specify an output filename for stdin");
 });
 
 test("CLI: output and render parameters use explicit syntax", async () => {

@@ -5,7 +5,7 @@ import { findTrace } from "../../../src/trace/test/trace-utils.ts";
 import { traceMap } from "../../../src/trace/trace-map.ts";
 import { attrs, children } from "../../../src/jsonml/jsonml.ts";
 import { findEl } from "../../../src/jsonml/assert.ts";
-import { buildQuickInspectorNode, hasQuickInspectorContent, hasQuickInspectorContinuity } from "../quick-inspector.ts";
+import { buildQuickInspectorNode, hasQuickInspectorContinuity } from "../quick-inspector.ts";
 import { OPEN_TERMINUS_GLYPH, setTerminusGlyph } from "../../model/mutate.ts";
 
 test("quick inspector: only selections with available controls have content", () => {
@@ -19,9 +19,9 @@ Note`);
   const label = box.rawLabels![0];
   const note = findTrace(map, { type: "text", x: 0, y: 4 });
 
-  assertEquals(hasQuickInspectorContent([box]), true);
-  assertEquals(hasQuickInspectorContent([label]), false);
-  assertEquals(hasQuickInspectorContent([note]), false);
+  assertEquals(children(buildQuickInspectorNode([box])).length > 0, true);
+  assertEquals(children(buildQuickInspectorNode([label])).length, 0);
+  assertEquals(children(buildQuickInspectorNode([note])).length, 0);
 });
 
 test("quick inspector: continuity follows a line and either of its termini", () => {
@@ -119,4 +119,67 @@ test("quick inspector: unsupported selections build an empty inspector", () => {
   const note = findTrace(traceMap("Note"), { type: "text", x: 0, y: 0 });
 
   assertEquals(children(buildQuickInspectorNode([note])), []);
+});
+
+test("quick inspector: horizontal controls require a shared column", () => {
+  const map = traceMap(`\
+┌───┐               [ B ]
+│   │
+└───┘
+
+  [ A ]`);
+  const box = findTrace(map, { type: "box", x: 0, y: 0 });
+  const inline = findTrace(map, { type: "inline", x: 2, y: 4 });
+  const node = buildQuickInspectorNode([box, inline]);
+  assertEquals(!!findEl(node, "button", { "data-action": "align", "data-value": "right" }), true);
+  assertEquals(!!findEl(node, "button", { "data-action": "extend", "data-value": "right" }), true);
+  assertEquals(!!findEl(node, "button", { "data-action": "trim", "data-value": "right" }), true);
+  assertEquals(!!findEl(node, "button", { "data-action": "size", "data-value": "w" }), true);
+  assertEquals(!!findEl(node, "button", { "data-action": "size", "data-value": "h" }), false);
+  const separate = findTrace(map, { type: "inline", x: 20, y: 0 });
+  const separateNode = buildQuickInspectorNode([box, separate]);
+  assertEquals(!!findEl(separateNode, "button", { "data-action": "size", "data-value": "w" }), true);
+  assertEquals(!!findEl(separateNode, "button", { "data-action": "align", "data-value": "right" }), false);
+  assertEquals(!!findEl(separateNode, "button", { "data-action": "trim", "data-value": "right" }), false);
+  assertEquals(!!findEl(separateNode, "button", { "data-action": "align", "data-value": "top" }), true);
+});
+
+test("quick inspector: one shared column allows move and extend but not trim", () => {
+  const map = traceMap(`\
+┌───┐
+│   │
+└───┘
+
+    ┌───┐
+    │   │
+    └───┘`);
+  const node = buildQuickInspectorNode(map.traces.filter((trace) => trace.type === "box"));
+  assertEquals(!!findEl(node, "button", { "data-action": "align", "data-value": "left" }), true);
+  assertEquals(!!findEl(node, "button", { "data-action": "extend", "data-value": "left" }), true);
+  assertEquals(!!findEl(node, "button", { "data-action": "trim", "data-value": "left" }), false);
+});
+
+test("quick inspector: move and resize controls highlight matched edges", () => {
+  const map = traceMap(`\
+┌───┐
+│   │
+└───┘
+
+┌───┐
+│   │
+└───┘`);
+  const boxes = map.traces.filter((trace) => trace.type === "box");
+  const node = buildQuickInspectorNode(boxes);
+  for (const [action, value, state] of [
+    ["align", "left", "qi-btn active"],
+    ["align-inward", "left", "qi-btn active"],
+    ["extend", "left", "qi-btn active"],
+    ["trim", "left", "qi-btn active"],
+    ["size", "w", "qi-btn active"],
+    ["size", "h", "qi-btn active"],
+  ]) {
+    const button = findEl(node, "button", { "data-action": action, "data-value": value })!;
+    assertEquals(attrs(button).class, state);
+  }
+  assertEquals(!!findEl(node, "button", { "data-action": "align", "data-value": "top" }), false);
 });

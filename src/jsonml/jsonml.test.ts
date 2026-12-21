@@ -85,6 +85,6 @@ test("walk and indexById traverse in document order", () => {
 
 test("serializeXml optionally adds the XML declaration", () => {
   const root = j.xmlEl("root");
-  assertEquals(j.serializeXml(root), '<?xml version="1.0" encoding="UTF-8"?>\n<root/>');
-  assertEquals(j.serializeXml(root, false), "<root/>");
+  assertEquals(j.serializeXml(root), '<?xml version="1.0" encoding="UTF-8"?>\n<root/>\n');
+  assertEquals(j.serializeXml(root, false), "<root/>\n");
 });
