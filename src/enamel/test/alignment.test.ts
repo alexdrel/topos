@@ -999,9 +999,9 @@ test("alignment unit: calculateTextAlignment resolves R1, R2, R3 correctly", () 
   // R1: Left block alignment, left lines
   const res1 = calculateTextAlignment(r1Note, pxR1Box, r1Box);
   assertEquals(res1.text["text-anchor"], "start");
-  assertEquals(res1.text.x, pxR1Box.x + 10);
+  assertEquals(res1.text.x, pxR1Box.x + INSET_PX);
   assertEquals(res1.tspan?.["text-anchor"], "start");
-  assertEquals(res1.tspan?.x, pxR1Box.x + 10);
+  assertEquals(res1.tspan?.x, pxR1Box.x + INSET_PX);
 
   // R2: Centered block alignment, left lines
   const res2 = calculateTextAlignment(r2Note, pxR2Box, r2Box);
@@ -1015,7 +1015,7 @@ test("alignment unit: calculateTextAlignment resolves R1, R2, R3 correctly", () 
   // R3: Right block alignment, left lines
   const res3 = calculateTextAlignment(r3Note, pxR3Box, r3Box);
   assertEquals(res3.text["text-anchor"], "end");
-  const expectedRight3 = pxR3Box.x + pxR3Box.w - 10;
+  const expectedRight3 = pxR3Box.x + pxR3Box.w - INSET_PX;
   assertEquals(res3.text.x, expectedRight3);
   assertEquals(res3.tspan?.["text-anchor"], "start");
   const width3 = measureText("Perseverance").width * CHAR_WIDTH;
@@ -1061,7 +1061,7 @@ b: "Short label that fits"
 
   // Should have snapped to right alignment
   assertEquals(res.text["text-anchor"], "end");
-  assertEquals(res.text.x, pxBox.x + pxBox.w - 10);
+  assertEquals(res.text.x, pxBox.x + pxBox.w - INSET_PX);
 });
 
 test("alignment unit: box label near right edge with long text snaps to right alignment to avoid overflow", () => {

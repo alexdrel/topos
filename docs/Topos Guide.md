@@ -685,8 +685,8 @@ Everything after `:` describes the entities matched by the selector. A rule may 
 | `scope=value,...`                           | Restricts typed values to a visual channel                            | `Service: fill=blue,soft label=strong`       |
 | `fill-color`, `stroke-color`, `label-color` | Assigns an exact CSS color, bypassing the Topos palette               | `Service: fill-color=#203746`                |
 | `font`, `font-weight`                       | Assigns an entity-level CSS font family or weight                     | `Note: font="IBM Plex Mono" font-weight=600` |
-| `font-size`                                 | Sets the matched label's size in SVG pixels without inheriting        | `FiGlet: font-size=50` |
-| `font-variant-ligatures`                    | Sets CSS ligature options for the matched label                       | `Code: font-variant-ligatures=none` |
+| `font-size`                                 | Sets the matched label's size in SVG pixels without inheriting        | `FiGlet: font-size=50`                       |
+| `font-variant-ligatures`                    | Sets CSS ligature options for the matched label                       | `Code: font-variant-ligatures=none`          |
 | `reset`                                     | Clears style values accumulated earlier for the selected entity       | `Service: reset`                             |
 
 The base scopes are `fill=`, `stroke=`, and `label=`; edge markers use `head=` and `tail=`. Their accepted values are grouped in the tables below.
@@ -746,16 +746,16 @@ Exact placement uses `left=`, `center=`, `right=`, `top=`, or `middle=` with a p
 
 Label sizes use CSS keywords, scaled from the default size for each kind of label.
 
-| Keyword | % of default |
-| --- | ---: |
-| `xx-small` | 60% |
-| `x-small` | 75% |
-| `small` | 88.9% (8/9) |
-| `medium` | 100% |
-| `large` | 120% |
-| `x-large` | 150% |
-| `xx-large` | 200% |
-| `xxx-large` | 300% |
+| Keyword     | % of default |
+| ----------- | -----------: |
+| `xx-small`  |          60% |
+| `x-small`   |          75% |
+| `small`     |  88.9% (8/9) |
+| `medium`    |         100% |
+| `large`     |         120% |
+| `x-large`   |         150% |
+| `xx-large`  |         200% |
+| `xxx-large` |         300% |
 
 Set a keyword with `label=x-large`. An explicit `font-size` takes precedence and applies only to the matched label. Use a positive number for SVG pixels or a positive percentage of the enclosing label's effective size. For example, `font-size=125%` inside a box sized at 20 px gives 25 px.
 

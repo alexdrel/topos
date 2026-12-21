@@ -74,7 +74,15 @@ export function renderEdge(edge: Edge, parentGroup: XmlEl, registry: Registry, p
   renderEdgeLabel(edge, labelPoints, preservesAuthoredGeometry, isBlockArrow, edgeGroup, registry, parent);
 }
 
-function renderEdgeLabel(edge: Edge, points: Point[], preservesAuthoredGeometry: boolean, isBlockArrow: boolean, edgeGroup: XmlEl, registry: Registry, parent: Node) {
+function renderEdgeLabel(
+  edge: Edge,
+  points: Point[],
+  preservesAuthoredGeometry: boolean,
+  isBlockArrow: boolean,
+  edgeGroup: XmlEl,
+  registry: Registry,
+  parent: Node,
+) {
   if (!edge.segmentedText) return;
 
   const rawLabel = edge.rawLabels?.[0];

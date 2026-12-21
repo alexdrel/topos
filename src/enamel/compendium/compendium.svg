@@ -667,7 +667,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="120" width="1267.2" height="312"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="129" dominant-baseline="hanging">Semantic Shapes</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="129" dominant-baseline="hanging">Semantic Shapes</text>
       <g class="tp tp-node tp-box">
         <use class="tp tpc-shape" x="0" y="168" width="216" height="96" href="#tpc-sym-database"/>
         <text class="tp tpc-label" x="108" text-anchor="middle" y="209" dominant-baseline="hanging">database</text>
@@ -707,7 +707,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="432" width="1267.2" height="264"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="441" dominant-baseline="hanging">Edge Styles</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="441" dominant-baseline="hanging">Edge Styles</text>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="480" width="43.2" height="24"/>
         <text class="tp tpc-label" x="21.6" text-anchor="middle" y="485" dominant-baseline="hanging">x</text>
@@ -845,7 +845,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="696" width="1267.2" height="192"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="705" dominant-baseline="hanging">Corners</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="705" dominant-baseline="hanging">Corners</text>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="744" width="100.8" height="24"/>
         <text class="tp tpc-label" x="50.4" text-anchor="middle" y="749" dominant-baseline="hanging">sharp</text>
@@ -894,7 +894,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="888" width="1267.2" height="240"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="897" dominant-baseline="hanging">Markers</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="897" dominant-baseline="hanging">Markers</text>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="936" width="172.8" height="24"/>
         <text class="tp tpc-label" x="86.4" text-anchor="middle" y="941" dominant-baseline="hanging">arrow</text>
@@ -986,43 +986,43 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="1128" width="1267.2" height="168"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1137" dominant-baseline="hanging">Hub Variants</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1137" dominant-baseline="hanging">Hub Variants</text>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="0" y="1180.8" width="14.4" height="14.4" href="#tpc-hub-diamond"/>
-        <text class="tp tpc-label" x="24.4" text-anchor="start" y="1181" dominant-baseline="hanging">diamond</text>
+        <text class="tp tpc-label" x="26.4" text-anchor="start" y="1181" dominant-baseline="hanging">diamond</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="244.8" y="1180.8" width="14.4" height="14.4" href="#tpc-hub-square"/>
-        <text class="tp tpc-label" x="269.2" text-anchor="start" y="1181" dominant-baseline="hanging">square</text>
+        <text class="tp tpc-label" x="271.2" text-anchor="start" y="1181" dominant-baseline="hanging">square</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="504" y="1180.8" width="14.4" height="14.4" href="#tpc-hub-hexagon"/>
-        <text class="tp tpc-label" x="528.4" text-anchor="start" y="1181" dominant-baseline="hanging">hexagon</text>
+        <text class="tp tpc-label" x="530.4" text-anchor="start" y="1181" dominant-baseline="hanging">hexagon</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="676.8000000000001" y="1180.8" width="14.4" height="14.4" href="#tpc-hub-circle"/>
-        <text class="tp tpc-label" x="701.2" text-anchor="start" y="1181" dominant-baseline="hanging">circle</text>
+        <text class="tp tpc-label" x="703.2" text-anchor="start" y="1181" dominant-baseline="hanging">circle</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="0" y="1228.8" width="14.4" height="14.4" href="#tpc-hub-diamond-hollow"/>
-        <text class="tp tpc-label" x="24.4" text-anchor="start" y="1229" dominant-baseline="hanging">diamond-hollow</text>
+        <text class="tp tpc-label" x="26.4" text-anchor="start" y="1229" dominant-baseline="hanging">diamond-hollow</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="244.8" y="1228.8" width="14.4" height="14.4" href="#tpc-hub-square-hollow"/>
-        <text class="tp tpc-label" x="269.2" text-anchor="start" y="1229" dominant-baseline="hanging">square-hollow</text>
+        <text class="tp tpc-label" x="271.2" text-anchor="start" y="1229" dominant-baseline="hanging">square-hollow</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="504" y="1228.8" width="14.4" height="14.4" href="#tpc-hub-dot"/>
-        <text class="tp tpc-label" x="528.4" text-anchor="start" y="1229" dominant-baseline="hanging">dot</text>
+        <text class="tp tpc-label" x="530.4" text-anchor="start" y="1229" dominant-baseline="hanging">dot</text>
       </g>
       <g class="tp tp-node tp-hub">
         <use class="tp tpc-shape" x="676.8000000000001" y="1228.8" width="14.4" height="14.4" href="#tpc-hub-circle-dot"/>
-        <text class="tp tpc-label" x="701.2" text-anchor="start" y="1229" dominant-baseline="hanging">circle-dot</text>
+        <text class="tp tpc-label" x="703.2" text-anchor="start" y="1229" dominant-baseline="hanging">circle-dot</text>
       </g>
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="1296" width="1267.2" height="288"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1305" dominant-baseline="hanging">Node Geometry</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1305" dominant-baseline="hanging">Node Geometry</text>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="1344" width="129.6" height="24"/>
         <text class="tp tpc-label" x="64.8" text-anchor="middle" y="1349" dominant-baseline="hanging">sharp</text>
@@ -1083,9 +1083,9 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="1584" width="1267.2" height="312"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1593" dominant-baseline="hanging">Text, Code &amp; Links</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1593" dominant-baseline="hanging">Text, Code &amp; Links</text>
       <g class="tp tp-node tp-note">
-        <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1637" dominant-baseline="hanging">Read <a href="https://github.com/alexdrel/topos" class="tpc-link">
+        <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1637" dominant-baseline="hanging">Read <a href="https://github.com/alexdrel/topos" class="tpc-link">
   <tspan class="tpc-link-text">Topos documentation</tspan>
 </a></text>
       </g>
@@ -1095,7 +1095,7 @@
         </text>
       </g>
       <g class="tp tp-node tp-note">
-        <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1685" dominant-baseline="hanging">
+        <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1685" dominant-baseline="hanging">
           <tspan font-weight="bold">Bold text</tspan>
 
           <tspan font-style="italic">italic text</tspan>
@@ -1114,10 +1114,10 @@
         </text>
       </g>
       <g class="tp tp-node tp-note">
-        <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1716.2" dominant-baseline="hanging">
-          <tspan x="-4.4" text-anchor="start" dy="0">First line</tspan>
-          <tspan x="-4.4" text-anchor="start" dy="1.2em">second line</tspan>
-          <tspan x="-4.4" text-anchor="start" dy="1.2em">
+        <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1716.2" dominant-baseline="hanging">
+          <tspan x="-2.4000000000000004" text-anchor="start" dy="0">First line</tspan>
+          <tspan x="-2.4000000000000004" text-anchor="start" dy="1.2em">second line</tspan>
+          <tspan x="-2.4000000000000004" text-anchor="start" dy="1.2em">
             <tspan dx="10">indented paragraph</tspan>
           </tspan>
         </text>
@@ -1148,7 +1148,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="1896" width="1267.2" height="288"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="1905" dominant-baseline="hanging">Color &amp; Fill</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="1905" dominant-baseline="hanging">Color &amp; Fill</text>
       <g class="tp tp-node tp-inline tp-color-black">
         <rect class="tp tpc-shape" x="0" y="1944" width="100.8" height="24"/>
         <text class="tp tpc-label" x="50.4" text-anchor="middle" y="1949" dominant-baseline="hanging">black</text>
@@ -1278,7 +1278,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="2184" width="1267.2" height="264"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2193" dominant-baseline="hanging">Fill Patterns</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="2193" dominant-baseline="hanging">Fill Patterns</text>
       <g class="tp tp-node tp-inline tp-fill-hatch">
         <pattern id="tpc-pat-hatch-0" patternUnits="userSpaceOnUse" width="8" height="8">
           <path class="d-pattern-parts" stroke="currentColor" d="M -2,2 l 4,-4 M 0,8 l 8,-8 M 6,10 l 4,-4"/>
@@ -1322,7 +1322,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="2448" width="1267.2" height="168"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2457" dominant-baseline="hanging">Filters</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="2457" dominant-baseline="hanging">Filters</text>
       <g class="tp tp-node tp-box tp-sketch" filter="url(#tpc-flt-sketch)">
         <use class="tp tpc-shape" x="0" y="2496" width="158.4" height="96" href="#tpc-sym-database"/>
         <text class="tp tpc-label" x="79.2" text-anchor="middle" y="2537" dominant-baseline="hanging">sketch</text>
@@ -1350,7 +1350,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="2616" width="1267.2" height="216"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2625" dominant-baseline="hanging">Stacked Boxes</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="2625" dominant-baseline="hanging">Stacked Boxes</text>
       <g class="tp tp-node tp-box">
         <rect class="tp tpc-shape tp-hollow" x="8.8" y="2692" width="259.2" height="96"/>
         <rect class="tp tpc-shape tp-hollow" x="18.8" y="2702" width="259.2" height="96"/>
@@ -1369,7 +1369,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="2832" width="1267.2" height="336"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="2841" dominant-baseline="hanging">Animation &amp; Particles</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="2841" dominant-baseline="hanging">Animation &amp; Particles</text>
       <g class="tp tp-node tp-inline">
         <rect class="tp tpc-shape" x="0" y="2880" width="129.6" height="24"/>
         <text class="tp tpc-label" x="64.8" text-anchor="middle" y="2885" dominant-baseline="hanging">Flow</text>
@@ -1573,7 +1573,7 @@
     </g>
     <g class="tp tp-node tp-region">
       <rect class="tp tpc-shape" x="-14.4" y="3168" width="1267.2" height="192"/>
-      <text class="tp tpc-label" x="-4.4" text-anchor="start" y="3177" dominant-baseline="hanging">Animated Filters</text>
+      <text class="tp tpc-label" x="-2.4000000000000004" text-anchor="start" y="3177" dominant-baseline="hanging">Animated Filters</text>
       <g class="tp tp-node tp-box tp-sketch tp-animate" style="--tp-animation-delay: -0.92s; --tp-animation-duration: 5s" filter="url(#tpc-flt-sketch-animate-4)">
         <use class="tp tpc-shape" x="0" y="3216" width="158.4" height="96" href="#tpc-sym-database"/>
         <filter id="tpc-flt-sketch-animate-4" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
