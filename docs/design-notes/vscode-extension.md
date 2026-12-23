@@ -48,11 +48,11 @@ An explicitly selected plain-text fragment may update only from later selections
 
 On activation, `src/cli-launcher.ts` generates a `topos` launcher under the current IDE's extension storage. It renders the platform template from `bin/` with the extension-host runtime and packaged CLI paths, then adds that private `bin` directory to new integrated terminals. A global `topos` earlier on `PATH` remains authoritative.
 
-The POSIX and Windows files in `bin/` are both templates and functional launchers. `TOPOS_RUNTIME` and `TOPOS_SCRIPT` supplied by the environment take precedence; extension installation substitutes their defaults. The generated file is extension-owned and is rewritten from scratch on activation.
+The POSIX and Windows files in `bin/` are both templates and functional launchers. Each launcher runs the JavaScript file with the same base name in `TOPOS_OUT`. Activation rewrites the launchers with defaults for `TOPOS_RUNTIME` and `TOPOS_OUT`. Environment values take precedence.
 
 The launcher runs the IDE's Electron executable with `ELECTRON_RUN_AS_NODE=1`, so integrated-terminal users do not need a separate Node installation. Each IDE owns its launcher and refreshes it when its Topos extension activates.
 
-If private launcher creation fails, activation exposes the packaged `bin/` directory instead and supplies `TOPOS_RUNTIME` and `TOPOS_SCRIPT` to new integrated terminals. This fallback still uses the same launcher files.
+If private launcher creation fails, activation exposes the packaged `bin/` directory instead and supplies `TOPOS_RUNTIME` and `TOPOS_OUT` to new integrated terminals. This fallback still uses the same launcher files.
 
 **Topos: Copy Coding Agent Instructions** renders the packaged `docs/Coding Agent Instructions.md`, adds absolute paths to that launcher and the installed Topos Guide, then copies the result through the native clipboard API.
 
@@ -80,6 +80,6 @@ npm run ext:compile
 npm test
 ```
 
-`npm run build` (also available as `ext:compile`) uses esbuild to rebuild all four extension bundles and the npm package bundles; `npm run ext:watch` watches their source files using the same build configuration. The `docs/` and `media/` symlinks keep extension-local paths aligned with the canonical project files; the VSIX `files` allowlist packages only the documents required at runtime and leaves README media in the repository. Reload the Extension Development Host after rebuilding extension-host code; webview code also requires a reload unless it is running under the watch task.
+`npm run build` (also available as `ext:compile`) uses Rolldown to rebuild all four extension bundles and the npm package bundles. `npm run ext:watch` watches their source files using the same build configuration. The `docs/` and `media/` symlinks keep extension-local paths aligned with the canonical project files; the VSIX `files` allowlist packages only the documents required at runtime and leaves README media in the repository. Reload the Extension Development Host after rebuilding extension-host code; webview code also requires a reload unless it is running under the watch task.
 
 The VSIX is controlled by the `files` allowlist in `vscode-topos/package.json`. Inspect the packaged file list before release so source files, tests, and stale generated artifacts do not enter the extension.

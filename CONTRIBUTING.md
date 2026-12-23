@@ -27,7 +27,9 @@ You retain copyright in your contribution and confirm that you have the right to
 
 ## Development Setup
 
-Topos uses Node.js 26 or later for TypeScript checking, tests, asset generation, and esbuild builds of the command-line package and VS Code extension. Run `npm ci` from the repository root to install the development dependencies. `npm run serve` starts the Vite development server for the web editor and Slate harness.
+Topos uses Node.js 26 or later for TypeScript checking, tests, asset generation, and Rolldown builds of the command-line package and VS Code extension. Run `npm ci` from the repository root to install the development dependencies. `npm run serve` starts the Vite development server for the web editor and Slate harness.
+
+Run `npm run gen:edit-guide` to generate `docs/Topos Edit CLI Guide.md` from `src-editor/topos-edit/topos-edit.md`. VSIX packaging regenerates and includes that guide. A `ts-decl` fence names a TypeScript source file relative to the repository root. List one declaration name or glob per line inside it. With no positive selectors, all named declarations are included. Exclusions such as `!Internal*` take precedence.
 
 The shared engine lives in `src/`, the visual editor in `src-editor/`, and the primary production host in `vscode-topos/`.
 

@@ -3,6 +3,7 @@ import type { TraceBox, TraceMap } from "../../../src/trace/types.ts";
 
 const INLINE_BRACKETS = ["[]", "()", "<>", "{}"];
 
+/** Convert nonempty single-row text to a square-bracket inline box, or unwrap an inline box and trim its padding. */
 export function toggleInlineNote(_traceMap: TraceMap, trace: TraceBox): boolean {
   if (trace.h !== 1 || !trace.text || trace.type !== "text" && trace.type !== "inline") return false;
   if (trace.type === "text") {
@@ -24,6 +25,7 @@ export function toggleInlineNote(_traceMap: TraceMap, trace: TraceBox): boolean 
   return true;
 }
 
+/** Cycle an inline box through [], (), <>, and {} while keeping its contents. */
 export function cycleInlineBracket(_traceMap: TraceMap, trace: TraceBox): boolean {
   if (trace.type !== "inline" || !trace.text) return false;
   const current = INLINE_BRACKETS.indexOf(trace.bracket ?? "");
@@ -34,6 +36,7 @@ export function cycleInlineBracket(_traceMap: TraceMap, trace: TraceBox): boolea
   return true;
 }
 
+/** Move the left and right edges by cell offsets. Vertical offsets are ignored. */
 export function resizeInlineTrace(traceMap: TraceMap, trace: TraceBox, delta: ResizeOffsets): boolean {
   if (trace.type !== "inline") return false;
   if (!(delta.left ?? 0) && !(delta.right ?? 0)) return false;
@@ -45,6 +48,7 @@ export function resizeInlineTrace(traceMap: TraceMap, trace: TraceBox, delta: Re
   });
 }
 
+/** Set an inline box’s position and width from a target rectangle with h: 1. Width includes both brackets. Centers the trimmed text with space padding and returns false without editing if the text will not fit. */
 export function reshapeInlineTrace(_traceMap: TraceMap, trace: TraceBox, rect: Rect): boolean {
   if (trace.type !== "inline" || rect.h !== 1 || !trace.text) return false;
   const content = trace.text.slice(1, -1).trim();

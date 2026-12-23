@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 
 import { activeSnapshotText, applyToSource, editSource, openTextInSlate, viewSource } from "./actions.ts";
-import { cliLauncherPath } from "./cli-launcher.ts";
+import { cliBinPath } from "./cli-launcher.ts";
 import { exportDiagram } from "./export.ts";
 import { ToposPreview } from "./preview.ts";
 import { type ActiveToposSource, findToposSelection, findToposSource, showNoSource } from "./source.ts";
@@ -95,13 +95,12 @@ async function copyCodingAgentInstructions(
   );
   const instructions = template
     .replaceAll(
-      "{{TOPOS_CLI}}",
-      cliLauncherPath(context.globalStorageUri.fsPath),
+      "{{TOPOS_BIN}}",
+      cliBinPath(context.globalStorageUri.fsPath),
     )
     .replaceAll(
-      "{{TOPOS_GUIDE}}",
-      vscode.Uri.joinPath(context.extensionUri, "docs", "Topos Guide.md")
-        .fsPath,
+      "{{TOPOS_DOCS}}",
+      vscode.Uri.joinPath(context.extensionUri, "docs").fsPath,
     );
   await vscode.env.clipboard.writeText(instructions);
   await vscode.window.showInformationMessage(

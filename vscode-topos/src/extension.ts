@@ -39,8 +39,8 @@ export async function activate(
       process.execPath,
     );
     context.environmentVariableCollection.replace(
-      "TOPOS_SCRIPT",
-      vscode.Uri.joinPath(context.extensionUri, "out", "topos.js").fsPath,
+      "TOPOS_OUT",
+      vscode.Uri.joinPath(context.extensionUri, "out").fsPath,
     );
   }
 

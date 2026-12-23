@@ -28,17 +28,23 @@ _Diagramma novum simplex et clarum facito; geometriam nimis implicatam ne tempta
 
 ## Installed Resources
 
-Topos CLI:
+### Documentation
 
-`{{TOPOS_CLI}}`
+`{{TOPOS_DOCS}}`
 
-Topos Guide:
-
-`{{TOPOS_GUIDE}}`
+- **Topos Guide.md** covers diagram syntax, Legend, and rendering.
+- **Topos Edit CLI Guide.md** covers the JavaScript editor and its API.
 
 _Totum ducem sine causa ne legas. Quaere tantum quod ad rem necessarium est._
 
-The CLI is mainly useful for rendering and semantic inspection. Commands below use `topos`; if it is not on `PATH`, use the installed CLI path above.
+### Executables
+
+`{{TOPOS_BIN}}`
+
+- `topos` renders diagrams and supports semantic inspection.
+- `topos-edit` edits map geometry with JavaScript. Use it for repeated shapes, coordinated moves, or routed lines.
+
+If either command is missing from `PATH`, invoke it by absolute path from the executable directory above. On Windows, the launchers are `topos.cmd` and `topos-edit.cmd`.
 
 ## Document Structure
 
@@ -298,7 +304,26 @@ topos diagram.topos -o diagram.svg --inspect
 
 Semantic inspection and visual inspection answer different questions: a diagram may be interpreted correctly while still looking poorly arranged.
 
+Use `topos diagram.topos --traces` to list the geometry in the file without rendering. In `topos-edit`, `inspect(map)` uses the same format for the current working map.
+
 The inspection JSON is for debugging and comprehension, not a stable interchange format.
+
+## Editing Geometry with the REPL
+
+Use `topos-edit` when an edit requires keeping boxes, labels, and lines aligned across several cells or objects. It is useful for moving groups, routing lines, and generating repeated structures with JavaScript. For a short label replacement that fits in place or a Legend-only change, edit the source directly.
+
+Open `topos-edit diagram.topos` in an interactive terminal. Enter ordinary JavaScript at the prompt. Variables and edits persist until you exit. Start by inspecting the live traces, then narrow the query to the area you want to edit.
+
+```js
+inspect(map)
+inspect(at(map, 12, 4))
+```
+
+The coordinates are zero-based map cells. A cell can hit several traces. Choose the intended trace before calling a `mutate` operation. For a repeatable edit, put the same JavaScript in a file and run `topos-edit diagram.topos edit.js`.
+
+After editing, use `console.log(project(map))` to review the new map text and `inspect(parse(map))` to check the resolved boxes and connections with the current Legend. The working map is in memory. To save the change, put the projected map text back into the original document, preserving the section headers and Legend, then render and check the result.
+
+Read **Topos Edit CLI Guide.md** for mutation signatures and complete examples.
 
 ## Normal Workflow
 

@@ -1,21 +1,77 @@
-import { activeEidosValues, type Topos } from "#topos-core";
+import { activeEidosValues, type Edge, type Node, type Topos } from "#topos-core";
+import type { Entity } from "../src/legend/annotate.ts";
+import { type Loc, simplifyPath } from "../src/geo.ts";
+import type { TraceBox, TraceMap } from "../src/trace/types.ts";
+
+function point({ x, y }: Loc) {
+  return `(${x} ${y})`;
+}
+
+function brief(trace: TraceBox) {
+  const { type, w, h, path, text, rawLabels } = trace;
+  const geometry = type === "line" && path ? simplifyPath(path).map(point).join(" ") : `${point(trace)} ${w}x${h}`;
+  const fields = [type, geometry];
+  if (type === "line") fields.push(`ends=[${JSON.stringify(trace.source?.text ?? null)}, ${JSON.stringify(trace.target?.text ?? null)}]`);
+  else if (text) fields.push(JSON.stringify(text));
+  if (rawLabels?.length) fields.push(`labels=[${rawLabels.map((l) => `${point(l)} ${JSON.stringify(l.text)}`).join(", ")}]`);
+  return fields.join(" ");
+}
+
+export function inspectTraces(traces: TraceBox[]): string {
+  return traces.length ? traces.map((trace, i) => `[${i}] ${brief(trace)}\n`).join("") : "[]\n";
+}
+
+export function formatInspection(value: Topos | Entity | Entity[] | TraceMap | TraceBox | TraceBox[]): string {
+  if ("root" in value) return inspectAnnotated(value);
+  if ("traces" in value) return inspectTraces(value.traces);
+  if (Array.isArray(value)) {
+    if (value.every((item) => "type" in item)) return inspectTraces(value);
+    if (value.every((item) => "nodeType" in item || "polyline" in item)) return inspectEntities(value);
+    throw new TypeError("Expected an array of traces or an array of entities");
+  }
+  return "type" in value ? brief(value) + "\n" : inspectEntities(value);
+}
 
 interface InspectedTopos {
-  root: Topos["root"];
+  root: Node;
   parameters: Topos["parameters"];
   palette: Topos["palette"];
 }
 
 export function inspectAnnotated(ast: Topos): string {
-  const nodeIds = indexNodes(ast.root, ast.edges);
-  const edgeIds = indexStemEdges(ast.edges);
-  const emptyTextLines = new WeakSet<object>();
-  const formattedSegments = new WeakSet<object>();
   const inspected: InspectedTopos = {
     root: ast.root,
     parameters: ast.parameters,
     palette: ast.palette,
   };
+  return stringifyInspection(inspected, [ast.root], ast.edges);
+}
+
+export function inspectEntities(selection: Entity | Entity[]): string {
+  const entities = Array.isArray(selection) ? selection : [selection];
+  if (!entities.length) return "[]\n";
+  // Index the surrounding diagrams so a selected edge retains its endpoint references.
+  const roots = new Set<Node>();
+  const edges: Edge[] = [];
+  for (const entity of entities) {
+    let node = "nodeType" in entity ? entity : entity.parent;
+    if (!node) continue;
+    while (node.parent) node = node.parent;
+    roots.add(node);
+  }
+  function collect(node: Node) {
+    edges.push(...node.edges);
+    node.children.forEach(collect);
+  }
+  roots.forEach(collect);
+  return stringifyInspection(selection, roots, edges);
+}
+
+function stringifyInspection(inspected: InspectedTopos | Entity | Entity[], roots: Iterable<Node>, edges: Edge[]): string {
+  const nodeIds = indexNodes(roots, edges);
+  const edgeIds = indexStemEdges(edges);
+  const emptyTextLines = new WeakSet<object>();
+  const formattedSegments = new WeakSet<object>();
 
   return JSON.stringify(
     inspected,
@@ -137,8 +193,8 @@ function directionName(direction: number): string {
 }
 
 function indexNodes(
-  root: Topos["root"],
-  edges: Topos["edges"],
+  roots: Iterable<Node>,
+  edges: Edge[],
 ): WeakMap<object, string> {
   const referenced = new WeakSet<object>();
   for (const edge of edges) {
@@ -149,16 +205,16 @@ function indexNodes(
   const ids = new WeakMap<object, string>();
   let nextId = 0;
 
-  function visit(node: Topos["root"]): void {
+  function visit(node: Node): void {
     if (referenced.has(node)) ids.set(node, `n${nextId++}`);
     for (const child of node.children) visit(child);
   }
 
-  visit(root);
+  for (const root of roots) visit(root);
   return ids;
 }
 
-function indexStemEdges(edges: Topos["edges"]): WeakMap<object, string> {
+function indexStemEdges(edges: Edge[]): WeakMap<object, string> {
   const stems = new WeakSet<object>();
   for (const edge of edges) {
     if (edge.source.stem) stems.add(edge.source.stem);

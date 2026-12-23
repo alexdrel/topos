@@ -225,7 +225,7 @@ The repository tree locates the core, visual editor, command-line package, exten
 
 ### Common development commands
 
-Topos uses Node.js 26 or later for development checks and tests, with TypeScript 7, Oxlint, and dprint. Tests run through Node's test runner with `oxc-node` to support TypeScript enums and constructor parameter properties. The command-line package and VS Code extension build with esbuild; asset generation runs under Node, and Vite serves the browser development surfaces. From the repository root:
+Topos uses Node.js 26 or later for development checks and tests, with TypeScript 7, Oxlint, and dprint. Tests run through Node's test runner with `oxc-node` to support TypeScript enums and constructor parameter properties. The command-line package and VS Code extension build with Rolldown. Asset generation runs under Node, and Vite serves the browser development surfaces. From the repository root:
 
 ```sh
 npm ci

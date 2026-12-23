@@ -58,6 +58,8 @@
     "out/extension.js",
     "out/topos-core.js",
     "out/topos.js",
+    "out/topos-edit.js",
+    "docs/Topos Edit CLI Guide.md",
     "out/webview.js",
     "resources/"
   ],

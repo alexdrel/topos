@@ -9,6 +9,7 @@ function clearBoxDerivedGeometry(trace: TraceBox): void {
   trace.text = undefined;
 }
 
+/** Create an empty bordered box. Both dimensions include the border and must be at least two cells. */
 export function createBox(traceMap: TraceMap, rect: Rect): TraceBox {
   if (rect.w < 2 || rect.h < 2) throw new Error("Box dimensions must be at least 2x2");
   const trace = createTrace("box", { ...rect, style: DEFAULT_PEN });
@@ -17,6 +18,7 @@ export function createBox(traceMap: TraceMap, rect: Rect): TraceBox {
   return trace;
 }
 
+/** Set or clear a box’s stack. By default the front face stays in place. Pass preserveOrigin to keep the outer bounds’ origin instead. */
 export function setBoxStack(_traceMap: TraceMap, trace: TraceBox, stack?: Stack, preserveOrigin = false): boolean {
   if (trace.type !== "box") return false;
   const face = trace.stack ? getStackGeometry(trace, trace.stack).face : trace;
@@ -28,6 +30,7 @@ export function setBoxStack(_traceMap: TraceMap, trace: TraceBox, stack?: Stack,
   return true;
 }
 
+/** Move the specified sides by cell offsets. Shared grid boundaries resize together. */
 export function resizeBoxTrace(traceMap: TraceMap, trace: TraceBox, delta: ResizeOffsets): boolean {
   return resizeBoxTraces(traceMap, [trace], delta);
 }
@@ -35,6 +38,7 @@ export function resizeBoxTrace(traceMap: TraceMap, trace: TraceBox, delta: Resiz
 type Side = keyof ResizeOffsets;
 type BoundaryResize = { trace: TraceBox; side: Side; offset: number };
 
+/** Apply side offsets to boxes or grid cells, propagating changes across shared boundaries. */
 export function resizeBoxTraces(traceMap: TraceMap, traces: TraceBox[], delta: ResizeOffsets): boolean {
   // Group selected cells by their parent box trace
   const selectedPatchworks = new Map<TraceBox, TraceBox[]>();
@@ -54,6 +58,7 @@ export function resizeBoxTraces(traceMap: TraceMap, traces: TraceBox[], delta: R
   return changed;
 }
 
+/** Resize a box or grid cell to a target rectangle. Returns false if the resize would leave a box or cell smaller than 2×2. */
 export function reshapeBoxTrace(traceMap: TraceMap, trace: TraceBox, rect: Rect): boolean {
   if (!isBordered(trace) || rect.w < 2 || rect.h < 2) return false;
   return resizeBoxTrace(traceMap, trace, resizeOffsets(trace, rect));

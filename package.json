@@ -18,6 +18,7 @@
     "node": ">=26"
   },
   "scripts": {
+    "topos-edit": "node --enable-source-maps --import @oxc-node/core/register src-editor/topos-edit/topos-edit.ts",
     "cli": "node --enable-source-maps --import @oxc-node/core/register package-topos/cli.ts",
     "serve": "vite",
     "fmt": "dprint fmt",
@@ -28,6 +29,7 @@
     "precheck": "npm run gen:web",
     "check": "tsc && npm run check:ext",
     "gen:defs": "node scripts/extract-defs.ts",
+    "gen:edit-guide": "node scripts/ts-decl.ts src-editor/topos-edit/topos-edit.md \"docs/Topos Edit CLI Guide.md\"",
     "gen:compendium": "npm run gen:defs && npm run package:build && node package-topos/dist/topos.js src/enamel/compendium/compendium.topos -o src/enamel/compendium/compendium.svg",
     "build": "node scripts/build.ts",
     "ext:compile": "npm run build",
@@ -67,9 +69,9 @@
     "@xmldom/xmldom": "^0.9.12",
     "c8": "^12.0.0",
     "dprint": "^0.61.1",
-    "esbuild": "^0.28.2",
     "oxlint": "^1.87.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4"
+    "rolldown": "~1.5.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
   }
 }

@@ -4,9 +4,9 @@ import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import process from "node:process";
 import { parseArgs } from "node:util";
-import { parseTopos, renderToSVG } from "#topos-core";
+import { parseTopos, renderToSVG, splitToposLines, traceMap } from "#topos-core";
 import packageJson from "./package.json" with { type: "json" };
-import { inspectAnnotated } from "./inspect.ts";
+import { inspectAnnotated, inspectTraces } from "./inspect.ts";
 
 const HELP = `Topos ${packageJson.version} — text-native spatial diagrams rendered as SVG.
 
@@ -27,6 +27,7 @@ Options:
   -b, --opaque          Force opaque output
   -f, --override        Command-line parameters override authored parameters
       --inspect         Print the resolved diagram as semantic JSON
+      --traces          Print editable geometry for one input without rendering
   -h, --help            Show this help
   -v, --version         Show Topos and runtime versions
 
@@ -55,6 +56,7 @@ interface CliOptions {
   override: boolean;
   transparent?: boolean;
   inspect: boolean;
+  traces: boolean;
 }
 
 function version(): string {
@@ -81,6 +83,7 @@ function parseNodeArgs(args: string[]) {
       opaque: { type: "boolean", short: "b" },
       override: { type: "boolean", short: "f" },
       inspect: { type: "boolean" },
+      traces: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
     },
@@ -150,6 +153,7 @@ function parseCliArgs(args: string[]): CliOptions | undefined {
     override: parsed.values.override ?? false,
     transparent,
     inspect: parsed.values.inspect ?? false,
+    traces: parsed.values.traces ?? false,
   };
 }
 
@@ -165,6 +169,15 @@ async function main(): Promise<void> {
   if (!options) return;
 
   const output = options.outFile;
+  if (options.traces) {
+    if (options.files.length !== 1) fail("--traces requires a single input");
+    if (options.inspect || output !== undefined) fail("--traces cannot be combined with --inspect or an output path");
+    const [file] = options.files;
+    const source = file === "-" ? await readStdin() : readFileSync(file, "utf8");
+    const { map } = splitToposLines(source.split(/\r?\n/));
+    process.stdout.write(inspectTraces(traceMap(map.content.join("\n")).traces));
+    return;
+  }
   const outputDirectory = output !== undefined && output !== "-" && statSync(output, { throwIfNoEntry: false })?.isDirectory();
   if (options.files.length > 1) {
     if (options.files[0] === "-") fail("stdin cannot be combined with other input files");

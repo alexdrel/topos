@@ -40,6 +40,7 @@ export function newLabelLocation(parent: TraceBox, labelWidth: number): { x: num
   };
 }
 
+/** Recheck label ownership from current geometry, attaching eligible text and detaching displaced labels. */
 export function reconcileLabels(traceMap: TraceMap): void {
   for (const trace of traceMap.traces) {
     reconcileInline(trace);
@@ -70,6 +71,7 @@ function reconcileInline(trace: TraceBox): void {
   Object.assign(trace, reclassifyTextTrace(trace.text ?? "", trace.x));
 }
 
+/** Attach a nonblank, single-line label to a box, line, or hub and return the label trace. */
 export function createLabel(traceMap: TraceMap, parent: TraceBox, text: string): TraceBox {
   if (!supportsLabel(parent)) throw new Error("Only boxes, lines, and hubs can own labels");
   if (!text.trim()) throw new Error("Label must not be blank");
@@ -81,6 +83,7 @@ export function createLabel(traceMap: TraceMap, parent: TraceBox, text: string):
   return label;
 }
 
+/** Replace the text on an attached label trace. The replacement must be nonblank and single-line. */
 export function setLabel(_traceMap: TraceMap, label: TraceBox, text: string): void {
   if (label.type !== "label" || !label.parent) throw new Error("Only attached labels can edit label text");
   if (!text.trim()) throw new Error("Label must not be blank");

@@ -44,6 +44,7 @@ export function reconcileTermini(line: TraceBox): void {
   recalculateTraceBounds(line);
 }
 
+/** Create a line from at least two distinct vertices. Include the bends and set arrowheads separately on the returned line’s termini. */
 export function createLine(traceMap: TraceMap, vertices: Loc[]): TraceBox {
   const points = simplifyPath(vertices);
   if (points.length < 2) throw new Error("Line requires at least two distinct points");
@@ -107,6 +108,7 @@ function collapseLoops(path: Loc[]): Loc[] {
   return result;
 }
 
+/** Move a vertex by its index in geo.simplifyPath(trace.path), counting both endpoints. */
 export function moveLinePoint(
   _traceMap: TraceMap,
   trace: TraceBox,
@@ -147,6 +149,7 @@ export function setTerminusLocation(traceMap: TraceMap, terminus: TraceBox, loc:
   reconcileTermini(line);
 }
 
+/** Set an arrowhead and orient it to the line. Use an empty string to clear it or OPEN_TERMINUS_GLYPH for an open end. */
 export function setTerminusGlyph(_traceMap: TraceMap, terminus: TraceBox, glyph: string): void {
   if (terminus.type !== "terminus") throw new Error("Only terminus traces can edit glyph");
   if (!terminus.parent) return;
@@ -161,6 +164,7 @@ export function setTerminusGlyph(_traceMap: TraceMap, terminus: TraceBox, glyph:
   reconcileTermini(terminus.parent);
 }
 
+/** Swap the line’s source and target while keeping its route. */
 export function reverseLineTrace(traceMap: TraceMap, trace: TraceBox): void {
   if (trace.type !== "line") return;
   [trace.source, trace.target] = [trace.target, trace.source];

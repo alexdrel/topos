@@ -1,7 +1,8 @@
 #!/bin/sh
 
 TOPOS_RUNTIME=${TOPOS_RUNTIME:-'{{TOPOS_RUNTIME}}'}
-TOPOS_SCRIPT=${TOPOS_SCRIPT:-'{{TOPOS_SCRIPT}}'}
+TOPOS_OUT=${TOPOS_OUT:-'{{TOPOS_OUT}}'}
+TOPOS_SCRIPT="$TOPOS_OUT/${0##*/}.js"
 
 if [ ! -x "$TOPOS_RUNTIME" ]; then
   echo "topos: extension runtime is unavailable; reload or reinstall the Topos extension" >&2

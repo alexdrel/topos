@@ -8,10 +8,14 @@ export interface Rect extends Point {
   h: number; // height in chars
 }
 
+/** Compare two locations by their grid coordinates. */
 export const eqLoc = (a: Loc, b: Point) => a.x === b.x && a.y === b.y;
+/** Sort points top to bottom, then left to right. */
 export const naturalOrder = (a: Point, b: Point) => (a.y - b.y) || (a.x - b.x);
+/** Sort rectangles from smallest to largest area. */
 export const compareByArea = (a: Rect, b: Rect) => (a.w * a.h) - (b.w * b.h);
 
+/** Return the geometric center, which may fall between cells. */
 export const midpoint = (r: Rect): Point => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
 
 /**
@@ -33,6 +37,12 @@ export function contains(outer: Rect, inner: Point | Rect, inclusive = false): b
   return inner.x >= outer.x && inner.y >= outer.y &&
     inner.x < outer.x + outer.w &&
     inner.y < outer.y + outer.h;
+}
+
+/** True when the rectangles share positive area. */
+export function rectsOverlap(a: Rect, b: Rect): boolean {
+  return Math.max(a.x, b.x) < Math.min(a.x + a.w, b.x + b.w) &&
+    Math.max(a.y, b.y) < Math.min(a.y + a.h, b.y + b.h);
 }
 
 /** Proximity to a rectangle's perimeter; negative inside and positive outside. */
@@ -107,10 +117,14 @@ export const VECTOR = {
 };
 
 // Map directions to their vector offsets
+/** Return the reverse direction. */
 export const opposite = (dir: Direction): Direction => VECTOR[dir].opposite as Direction;
 
+/** Rotate a direction clockwise. */
 export const turnRight = (dir: Direction): Direction => VECTOR[dir].cw as Direction;
+/** Rotate a direction counterclockwise. */
 export const turnLeft = (dir: Direction): Direction => VECTOR[dir].ccw as Direction;
+/** Return the location reached by stepping in the given direction. */
 export const moveCursor = (c: Loc, dir: Direction, steps: number = 1): Loc => ({
   x: c.x + VECTOR[dir].x * steps,
   y: c.y + VECTOR[dir].y * steps,
@@ -140,10 +154,12 @@ export function* boxWalk(rect: Rect): Generator<Loc & { mask: number }> {
   }
 }
 
+/** Check whether the path runs vertically at the given index. */
 export function isVertical(path: readonly Point[], ndx: number): boolean {
   return ndx > 0 && ndx < path.length - 1 && path[ndx - 1].x === path[ndx].x && path[ndx].x === path[ndx + 1].x;
 }
 
+/** Reduce a cell path to its endpoints and turning points. */
 export function simplifyPath(path: Loc[]): Loc[] {
   if (path.length <= 1) return path;
 
@@ -171,6 +187,7 @@ export function simplifyPath(path: Loc[]): Loc[] {
   return result;
 }
 
+/** Expand a polyline into individual grid cells. */
 export function expandPolyline(points: Loc[]): Loc[] {
   const path: Loc[] = [];
   const add = (loc: Loc) => {
@@ -259,6 +276,7 @@ export function intersectRectBoundary(rect: Rect, inside: Point, outside: Point)
   return bestPt;
 }
 
+/** Return the cardinal direction from one location to another. */
 export function getDirection(from: Loc, to: Loc): Dir {
   if (to.x > from.x) return Dir.E;
   if (to.x < from.x) return Dir.W;
@@ -281,14 +299,17 @@ export interface Bounds {
   right: number;
 }
 
+/** Return the inclusive grid boundaries of a rectangle. */
 export function bounds(rect: Rect): Bounds {
   return { top: rect.y, left: rect.x, bottom: rect.y + rect.h - 1, right: rect.x + rect.w - 1 };
 }
 
+/** Build a rectangle from inclusive grid boundaries. */
 export function rectFromBounds({ top, left, bottom, right }: Bounds): Rect {
   return { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
 }
 
+/** Compute the side offsets that transform one rectangle into another. */
 export function resizeOffsets(from: Rect, to: Rect): ResizeOffsets {
   const current = bounds(from);
   const target = bounds(to);
@@ -300,6 +321,7 @@ export function resizeOffsets(from: Rect, to: Rect): ResizeOffsets {
   };
 }
 
+/** Apply side offsets to a rectangle. */
 export function resizeRect(rect: Rect, offsets: ResizeOffsets): Rect {
   const top = offsets.top ?? 0;
   const left = offsets.left ?? 0;

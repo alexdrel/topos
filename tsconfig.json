@@ -14,5 +14,5 @@
     }
   },
   "include": ["src/**/*.ts", "src-editor/**/*.ts", "www/**/*.ts", "package-topos/**/*.ts", "scripts/**/*.ts", "vite.config.ts"],
-  "exclude": ["package-topos/dist", "node_modules", "tmp"]
+  "exclude": ["package-topos/dist", "src-editor/topos-edit/dist", "node_modules", "tmp"]
 }

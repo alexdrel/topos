@@ -883,14 +883,14 @@ The color-valued parameters below take CSS colors, not **Topos Palette** values.
 
 The title-bar buttons, keyboard shortcuts, and Command Palette switch a `.topos` document among text, Diagram Editor, and Viewer modes. Markdown commands use the complete `topos` fence under the cursor; commands in other text files use the current selection.
 
-| Command                                   | Purpose                                                           |
-| ----------------------------------------- | ----------------------------------------------------------------- |
-| **Topos: New Diagram**                    | Create an untitled diagram.                                       |
-| **Topos: Open in Diagram Editor**         | Edit a document, fence snapshot, or selected text.                |
-| **Topos: Open Preview to the Side**       | Track the active Topos source.                                    |
-| **Topos: View Diagram**                   | Open a stable rendered snapshot.                                  |
-| **Topos: Export Diagram**                 | Copy SVG or save SVG/PNG.                                         |
-| **Topos: Copy Coding Agent Instructions** | Copy task instructions with paths to the installed Guide and CLI. |
+| Command                                   | Purpose                                            |
+| ----------------------------------------- | -------------------------------------------------- |
+| **Topos: New Diagram**                    | Create an untitled diagram.                        |
+| **Topos: Open in Diagram Editor**         | Edit a document, fence snapshot, or selected text. |
+| **Topos: Open Preview to the Side**       | Track the active Topos source.                     |
+| **Topos: View Diagram**                   | Open a stable rendered snapshot.                   |
+| **Topos: Export Diagram**                 | Copy SVG or save SVG/PNG.                          |
+| **Topos: Copy Coding Agent Instructions** | Copy instructions for coding agents.               |
 
 ### CLI
 
@@ -904,6 +904,15 @@ topos --help                        # complete CLI reference
 
 ### Coding Agents
 
-Run **Topos: Copy Coding Agent Instructions** before asking a coding agent to create, edit, render, or inspect a Topos diagram. The command copies a short, task-scoped instruction block containing absolute paths to this IDE's installed Topos Guide and CLI launcher. Paste it into the agent conversation so the agent can edit `.topos` as text, consult the same Guide, run `topos --help`, and use `--inspect` while producing SVG. The command supplies context and paths; it does not install an agent or alter the workspace.
+Run **Topos: Copy Coding Agent Instructions** before asking a coding agent to create, edit, render, or inspect a Topos diagram. Paste the copied instructions into the agent conversation. They include absolute paths to the installed documentation and executable directories.
 
-For agent work, `--inspect` prints the resolved diagram as semantic JSON: its hierarchy, connections, formatting, visual intent, and compact geometry. It can accompany file output, so `topos diagram.topos -o output.svg --inspect` writes the SVG while sending the inspection to standard output. This lets an agent understand and validate the diagram without interpreting raw SVG. The inspection shape is intentionally unstable and should not be used as an interchange format.
+Use `topos` to inspect the file and `topos-edit` to change its geometry with JavaScript. Both tools offer a trace view for locating editable objects and a resolved view for checking what Topos understood.
+
+| To see                                       | From a file                                   | While editing         |
+| -------------------------------------------- | --------------------------------------------- | --------------------- |
+| Boxes, lines, and text at grid coordinates   | `topos diagram.topos --traces`                | `inspect(map)`        |
+| Resolved hierarchy, connections, and styling | `topos diagram.topos -o output.svg --inspect` | `inspect(parse(map))` |
+
+`--traces` prints compact rows without rendering. The `--inspect` example writes an SVG and prints semantic JSON to standard output. That JSON can change between versions.
+
+See **Topos Edit CLI Guide.md** beside this guide in the installed extension for the editing workflow and JavaScript API.
