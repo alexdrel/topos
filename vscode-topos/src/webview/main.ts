@@ -4,7 +4,6 @@ import { Slate } from "../../../src-editor/slate/slate.ts";
 import { EditorModel } from "../../../src-editor/slate/model.ts";
 import { ToposDocument } from "../../../src-editor/model/document.ts";
 import { formatSlateStatus } from "../../../src-editor/slate/status.ts";
-import { installHoldPreview } from "../../../src-editor/hold-preview.ts";
 import type { HostToWebviewMessage, SlateSessionState, WebviewToHostMessage } from "./messages.ts";
 
 interface VsCodeApi {
@@ -18,7 +17,6 @@ const mountEl = document.getElementById("editor-mount")!;
 
 let model: EditorModel | null = null;
 let slate: Slate | null = null;
-let showHoldPreview: ReturnType<typeof installHoldPreview> | undefined;
 let lastSentText: string | null = null;
 let selectionScale = 1;
 let configuredFontSizePercent = 100;
@@ -43,6 +41,12 @@ globalThis.addEventListener("message", (event) => {
         slate = new Slate({
           container: mountEl,
           model: model,
+          holdPreviewParameters: {
+            theme: "host",
+            bg: "transparent",
+            paper: "var(--vscode-editor-background)",
+            ink: "var(--vscode-editor-foreground)",
+          },
           nativeClipboard: false,
           selectionScale,
           fontSizePercent: configuredFontSizePercent + fontSizeDelta,
@@ -78,9 +82,6 @@ globalThis.addEventListener("message", (event) => {
             );
           },
         });
-        showHoldPreview = installHoldPreview(slate, document.getElementById("hold-preview")!, (request) => {
-          vscode.postMessage({ type: "renderHoldPreview", request, text: toposDocument.source });
-        });
         slate.focus();
 
         slate.surface.scrollEl.addEventListener("scrollend", () => {
@@ -101,9 +102,6 @@ globalThis.addEventListener("message", (event) => {
     }
     case "paste":
       if (message.text) model?.pasteText(message.text);
-      break;
-    case "holdPreview":
-      showHoldPreview?.(message.request, message.svg);
       break;
     case "slateContextCommand":
       slate?.contextCommand(message.command);

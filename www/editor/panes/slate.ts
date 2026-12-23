@@ -50,6 +50,7 @@ export class SlatePane extends Panel implements Partial<Params>, Partial<EditPar
     this.slate = new Slate({
       container: refs.panelBody,
       model,
+      holdPreviewParameters: { theme: "host", bg: "transparent", paper: "var(--surface-grad-end)", ink: "var(--canvas-ink)" },
       hideChrome: true,
       nativeClipboard: true,
       rulerGridVisible: rulerGrid.value,

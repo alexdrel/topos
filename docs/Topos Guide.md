@@ -311,7 +311,7 @@ Duplication can place a selection below it, to its right, or in any chosen arrow
 
 Zoom and the optional alignment grid help when the map grows dense. The `?` controls sheet keeps the exact gestures and shortcuts close at hand.
 
-To check the rendered diagram without leaving the Diagram Editor, hold Enter with nothing selected or hold the middle mouse button on the idle canvas. The preview opens at roughly the current zoom and position. Drag with the middle button held to pan, or scroll the mouse wheel to zoom at the pointer. Release to return to editing.
+To check the rendered diagram without leaving the Diagram Editor, hold Enter with nothing selected or hold the middle mouse button on the idle canvas. The preview opens at roughly the current zoom and position. Drag with the middle button held, or left-drag while holding Enter, to pan. Scroll the mouse wheel to zoom at the pointer. The [Viewer’s](#viewer) keyboard shortcuts for zoom, fit, and theme cycling also work while you hold the preview. Release Enter or the middle button to return to editing.
 
 Topos geometry remains ordinary text wherever it goes. A selection copied from the Diagram Editor is not an image or a private drawing format: paste it into a text file, Markdown document, issue, or message and it remains readable. The reverse works too. Paste ASCII or Unicode diagram text from any source into the Diagram Editor and it becomes editable geometry where you place it, without redrawing. Pasting a complete Topos document brings its map and any new Legend rules with it.
 

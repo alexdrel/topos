@@ -4,7 +4,6 @@ import type { AppearanceConfig, HostToWebviewMessage, SlateSessionState, Webview
 import { trackStatusBar, updateStatusBar } from "./status-bar.ts";
 import editorTemplate from "./editor.html?raw";
 import { hasExtractedSource } from "./actions.ts";
-import { renderToposDocument } from "./render.ts";
 import { findToposDocument, notifyToposDocumentActivated } from "./source.ts";
 import { clamp, sameUri } from "./util.ts";
 
@@ -148,11 +147,6 @@ export class ToposEditorProvider implements vscode.CustomTextEditorProvider {
         case "change":
           updateDocument(message.text);
           break;
-        case "renderHoldPreview": {
-          const result = renderToposDocument(message.text);
-          if (result.ok) void postMessage({ type: "holdPreview", request: message.request, svg: result.svg });
-          break;
-        }
         case "copy":
           vscode.env.clipboard.writeText(message.text);
           break;

@@ -49,6 +49,19 @@
   font-family: var(--slate-font-family, inherit);
 }
 
+.slate-hold-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 10001;
+  overflow: hidden;
+  background: var(--slate-canvas-bg);
+}
+
+.slate-hold-preview > svg {
+  position: absolute;
+  pointer-events: none;
+}
+
 [data-part="scroll"] {
   position: absolute;
   inset: 0;

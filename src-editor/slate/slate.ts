@@ -15,6 +15,8 @@ import { GridMeasurer } from "./metrics.ts";
 import type { SlateContextCommand } from "./context-command.ts";
 import { buildSlateStatus, type SlateStatus } from "./status.ts";
 import { TraceReplay } from "./replay.ts";
+import { createHoldPreview } from "./hold-preview.ts";
+import type { StringParameters } from "../../src/topos.ts";
 
 export interface SlateConfig {
   container: HTMLElement;
@@ -28,6 +30,7 @@ export interface SlateConfig {
   rulerGridVisible?: boolean;
   selectionScale?: number;
   fontSizePercent?: number;
+  holdPreviewParameters?: StringParameters;
 }
 
 export interface SlateSettings {
@@ -50,6 +53,7 @@ export class Slate implements interact.InteractionHost {
   public model: store.EditorModel;
   public input: SlateInput;
   private unsubscribe: () => void;
+  private readonly holdPreview: ReturnType<typeof createHoldPreview>;
   private quickInspector: QuickInspector | null = null;
   private glyphPalette: GlyphPalette | null = null;
   private createMenu: CreateMenu | null = null;
@@ -83,6 +87,7 @@ export class Slate implements interact.InteractionHost {
     this.measurer = new GridMeasurer(this.gridEl, () => this.renderAfterMetricsChange());
 
     this.input = new SlateInput(this);
+    this.holdPreview = createHoldPreview(this, config.holdPreviewParameters);
     // Event Bindings
     this.containerEl.addEventListener("mousedown", this.input.onContextMouseDown, true);
     this.containerEl.addEventListener("mousedown", this.input.onMouseDown);
@@ -430,10 +435,12 @@ export class Slate implements interact.InteractionHost {
   }
 
   public cancelInteraction(): void {
+    this.holdPreview.cancel();
     this.input.cancel();
   }
 
   public dispose() {
+    this.holdPreview.dispose();
     this.containerEl.removeEventListener("mousedown", this.input.onMouseDown);
     this.containerEl.removeEventListener("mousedown", this.input.onContextMouseDown, true);
     this.containerEl.removeEventListener("mousemove", this.input.onMouseMove);

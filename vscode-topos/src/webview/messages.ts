@@ -25,7 +25,6 @@ export type HostToWebviewMessage =
   | ({ type: "appearance" } & AppearanceConfig)
   | { type: "sessionState"; state: SlateSessionState }
   | { type: "update"; text: string }
-  | { type: "holdPreview"; request: number; svg: string }
   | { type: "paste"; text: string }
   | { type: "toggleReplay" }
   | { type: "slateContextCommand"; command: SlateContextCommand };
@@ -33,7 +32,6 @@ export type HostToWebviewMessage =
 export type WebviewToHostMessage =
   | { type: "ready" }
   | { type: "change"; text: string }
-  | { type: "renderHoldPreview"; request: number; text: string }
   | { type: "copy"; text: string }
   | { type: "paste" }
   | ({ type: "status" } & StatusConfig)

@@ -6,9 +6,6 @@ import { ToposDocument } from "../src-editor/model/document.ts";
 import { isTypingTarget } from "./editor/dom-utils.ts";
 import { EditorHistory } from "../src-editor/model/history.ts";
 import { formatSlateStatus } from "../src-editor/slate/status.ts";
-import { installHoldPreview } from "../src-editor/hold-preview.ts";
-import { renderToSVG } from "../src/enamel/svg.ts";
-import { parseTopos } from "../src/topos.ts";
 
 const INITIAL_SOURCE = `\
            # Sample ⏎ Slate Editor
@@ -74,6 +71,7 @@ function redo() {
 const slate = new Slate({
   container: mountEl,
   model: model,
+  holdPreviewParameters: { theme: "dark" },
   nativeClipboard: true,
   onMessage: (message) => {
     if (message.type === "statusUpdate") slateStatus.textContent = formatSlateStatus(message.status);
@@ -100,15 +98,6 @@ const slate = new Slate({
       sourceOut.focus();
     }
   },
-});
-
-const showHoldPreview = installHoldPreview(slate, document.getElementById("hold-preview")!, (request) => {
-  const svg = renderToSVG(parseTopos(toposDocument.source), {
-    parameters: { theme: "dark" },
-    override: false,
-    xmlDeclaration: false,
-  });
-  showHoldPreview(request, svg);
 });
 
 function updateButtons() {
